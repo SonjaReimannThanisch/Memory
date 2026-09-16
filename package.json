@@ -20,6 +20,7 @@
   "homepage": "https://github.com/SonjaReimannThanisch/Memory#readme",
   "description": "",
   "devDependencies": {
+    "sass": "^1.104.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"
   }
