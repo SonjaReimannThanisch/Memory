@@ -1,0 +1,1 @@
+document.getElementById("h1_hello")!.innerHTML = "Memory Game";
