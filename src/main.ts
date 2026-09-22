@@ -1,12 +1,12 @@
 import '../styles/style.scss';
-
-document.getElementById("h1_hello")!.innerHTML = "Memory Game";
-
+import { createCards } from "./card";
 
 function init() {
     const fieldRef = document.getElementById("field");
-
+    // console.log(fieldRef);
+    
     if (fieldRef) {
+        createCards(fieldRef, 16);
         fieldRef.addEventListener("click", (e) => {
             const card = (e.target as HTMLElement).closest(
                 ".card"
@@ -20,3 +20,4 @@ function init() {
 }
 
 init();
+
