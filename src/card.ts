@@ -1,12 +1,19 @@
 const cardValues = [
-    "html",
-    "css",
-    "javascript",
-    "typescript",
-    "angular",
-    "firebase",
-    "git",
-    "github",
+    "icons/Angular Icon 1.svg",
+    "icons/Bootstrap 1.svg",
+    "icons/CSS Logo 1.svg",
+    "icons/django Icon 1.svg",
+    "icons/Firebase 1.svg",
+    "icons/github-logo-svgrepo-com 1.svg",
+    "icons/Group 17.svg",
+    "icons/HTML Logo 1.svg",
+    "icons/Node.js_logo 1.svg",
+    "icons/python Icon 1.svg",
+    "icons/Sass_Logo_Color 1.svg",
+    "icons/SQL 1.svg",
+    "icons/Terminal Logo 1.svg",
+    "icons/Terminal Logo 1.svg",
+    "icons/VS Code Icon 2.svg",
 ];
 
 export function createCards(fieldRef: HTMLElement, amount: number) {
@@ -22,7 +29,7 @@ export function createCard(value: string) {
             <div class="card__inner">
                 <div class="card__face card__face--front"></div>
                 <div class="card__face card__face--back">
-                    ${value}
+                    <img src="${value}" alt="">
                 </div>
             </div>
         </button> 
