@@ -10,23 +10,23 @@
 </head>
 <body>
     <main class="game">
-        <header class="game-header"></header>
+        <header class="game-header">
+            <div class="game-header__score-player">
+                <span>Blue</span>
+                <span id="blue-score">0</span>
+            </div>
+            <div class="game-header__score-player">
+                <span>Orange</span>
+                <span id="orange-score">0</span>
+            </div>
+            <div class="game-header__current-player">
+                Current Player
+            </div>
+            <button class="game-header__exit">Exit Game</button>
+        </header>
         <section id="field"></section>
     </main>
     </section>
     <script type="module" src="./src/main.ts"></script>
 </body>
 </html>
-
-        <div>
-            <span>Blue 0</span>
-            <span>Orange 6</span>
-        </div>
-
-        <div class="game-header__player">
-            <span>Current Player</span>
-        </div>
-
-        <button class="game-header__exit">
-            Exit Game
-        </button>
