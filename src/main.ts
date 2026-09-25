@@ -20,18 +20,36 @@ function showSettings() {
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
     const startButtonRef = document.getElementById("start-game-button");
-    startButtonRef?.addEventListener("click", showGame);
+    startButtonRef?.addEventListener("click", () => {
+        showGame(getBoardSize());
+    });
 }
 
-function showGame() {
-    const appRef = document.getElementById("app");
+function getBoardSize() {
+    let boardRef = document.querySelector(
+        'input[name ="board"]:checked'
+    ) as HTMLInputElement;
+    return Number(boardRef.value);
+}
+
+function showGame(boardSize: number) {
+    let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderGame();
-    const fieldRef = document.getElementById("field");
-    if (fieldRef) {
-        createCards(fieldRef, 16);
-        bindCardFlip(fieldRef);
-    }
+    let fieldRef = document.getElementById("field");
+    if (!fieldRef) return;
+    setupGame(fieldRef, boardSize);
+}
+
+function setupGame(fieldRef: HTMLElement, boardSize: number) {
+    setBoardSize(fieldRef, boardSize);
+    createCards(fieldRef, boardSize);
+    bindCardFlip(fieldRef);
+}
+
+function setBoardSize(fieldRef: HTMLElement, boardSize: number) {
+    let columns = boardSize === 16 ? 4 : 6;
+    fieldRef.style.setProperty("--columns", `${columns}`);
 }
 
 init();

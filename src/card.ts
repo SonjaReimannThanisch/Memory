@@ -14,6 +14,9 @@ const cardValues = [
     "icons/SQL 1.svg",
     "icons/Terminal Logo 1.svg",
     "icons/VS Code Icon 2.svg",
+    "icons/Clip path group.svg",
+    "icons/git icon 1.svg",
+    "icons/Javascript Logo 1.svg",
 ];
 
 export function createCards(fieldRef: HTMLElement, amount: number) {

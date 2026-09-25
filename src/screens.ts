@@ -19,12 +19,10 @@ export function renderSettings() {
 
             <div class="settings__group">
                 <h3>Game themes</h3>
-
                 <label>
                     <input type="radio" name="theme" value="code" checked>
-                    Code vibes theme
+                    Code theme
                 </label>
-
                 <label>
                     <input type="radio" name="theme" value="gaming">
                     Gaming theme
@@ -41,6 +39,32 @@ export function renderSettings() {
                 </label>
             </div>
 
+            <h3>Choose player</h3>
+            <label>
+                <input type="radio" name="player" value="blue" checked>
+                Blue
+            </label>
+
+            <label>
+                <input type="radio" name="player" value="orange">
+                Orange
+            </label>
+
+            <h3>Board Size</h3>
+                <label>
+                    <input type="radio" name="board" value="16"checked>
+                    16 cards
+                </label>
+
+                <label>
+                    <input type="radio" name="board" value="24">
+                    24 cards
+                </label>
+
+                <label>
+                    <input type="radio" name="board" value="36">
+                    36 cards
+                </label>
             <button id="start-game-button">
                 Start
             </button>

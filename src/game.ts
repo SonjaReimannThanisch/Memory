@@ -31,7 +31,7 @@ function checkCards() {
         return;
     }
 
-    setTimeout(resetCards, 1000);
+    setTimeout(resetCards, 1500);
 }
 
 function resetCards() {
