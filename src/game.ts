@@ -1,11 +1,14 @@
 let firstCard: HTMLElement | null = null;
 let secondCard: HTMLElement | null = null;
+let currentPlayer = "";
+let blueScore = 0;
+let orangeScore = 0;
 
-export function bindCardFlip(fieldRef: HTMLElement) {
+export function bindCardFlip(fieldRef: HTMLElement, player: string) {
+    currentPlayer = player;
     fieldRef.addEventListener("click", (event) => {
         let target = event.target as HTMLElement;
         let card = target.closest(".card") as HTMLElement | null;
-
         if (card) selectCard(card);
     });
 }
@@ -16,7 +19,6 @@ function selectCard(card: HTMLElement) {
         card.classList.add("is-flipped");
         return;
     }
-
     if (!secondCard && card !== firstCard) {
         secondCard = card;
         card.classList.add("is-flipped");
@@ -27,11 +29,19 @@ function selectCard(card: HTMLElement) {
 function checkCards() {
     if (!firstCard || !secondCard) return;
     if (firstCard.dataset.value === secondCard.dataset.value) {
+        addPoint();
         resetSelection();
         return;
     }
-
     setTimeout(resetCards, 1500);
+}
+
+function addPoint() {
+    currentPlayer === "blue" ? blueScore++ : orangeScore++;
+    let scoreRef = document.getElementById(`${currentPlayer}-score`);
+    if (scoreRef) {
+        scoreRef.textContent = String(currentPlayer === "blue" ? blueScore : orangeScore);
+    }
 }
 
 function resetCards() {
