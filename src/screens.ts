@@ -1,0 +1,77 @@
+export function renderStartScreen() {
+    return `
+        <section class="start-screen">
+            <p>It's playtime.</p>
+            <h1>Ready to play?</h1>
+            <button class="start-screen__button" id="play-button">
+                <span>🎮</span>
+                <span>Play</span>
+                <span>→</span>
+            </button>
+        </section>
+    `;
+}
+
+export function renderSettings() {
+    return `
+        <section class="settings">
+            <h2>Settings</h2>
+
+            <div class="settings__group">
+                <h3>Game themes</h3>
+
+                <label>
+                    <input type="radio" name="theme" value="code" checked>
+                    Code vibes theme
+                </label>
+
+                <label>
+                    <input type="radio" name="theme" value="gaming">
+                    Gaming theme
+                </label>
+
+                <label>
+                    <input type="radio" name="theme" value="projects">
+                    DA Projects theme
+                </label>
+
+                <label>
+                    <input type="radio" name="theme" value="food">
+                    Foods theme
+                </label>
+            </div>
+
+            <button id="start-game-button">
+                Start
+            </button>
+        </section>
+    `;
+}
+
+export function renderGame() {
+    return `
+        <section class="game">
+            <header class="game-header">
+                <div class="game-header__score-player">
+                    <span>Blue</span>
+                    <span id="blue-score">0</span>
+                </div>
+
+                <div class="game-header__score-player">
+                    <span>Orange</span>
+                    <span id="orange-score">0</span>
+                </div>
+
+                <div class="game-header__current-player">
+                    Current Player
+                </div>
+
+                <button class="game-header__exit">
+                    Exit Game
+                </button>
+            </header>
+
+            <section id="field"></section>
+        </section>
+    `;
+}

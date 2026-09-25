@@ -39,11 +39,9 @@ export function createCard(value: string) {
 }
 
 function createCardPairs(amount: number) {
-    let pairAmount = amount / 2;
-    let shuffledValues = shuffleArray([...cardValues]);
-    let selectedValues = shuffledValues.slice(0, pairAmount);
-    let pairs = [...selectedValues, ...selectedValues];
-    return shuffleArray(pairs);
+    let values = shuffleArray([...cardValues]);
+    let selected = values.slice(0, amount / 2);
+    return shuffleArray([...selected, ...selected]);
 }
 
 function shuffleArray(array: string[]) {
