@@ -25,7 +25,7 @@ export function createCards(fieldRef: HTMLElement, amount: number) {
 
 export function createCard(value: string) {
     return `
-        <button class="card">
+        <button class="card" data-value="${value}">
             <div class="card__inner">
                 <div class="card__face card__face--front">
                     <img src="icons/Nur pc rot-40 1.svg" alt="">
