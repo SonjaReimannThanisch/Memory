@@ -1,11 +1,74 @@
-.start-screen__button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+@font-face {
+    font-family: "Almarai";
+    src: url("/fonts/Almarai/Almarai-Regular.ttf");
+    font-weight: 400;
+}
 
-    padding: 12px 16px;
-    border: none;
-
+@font-face {
+    font-family: "Red Rose";
+    src: url("/fonts/Red_Rose/static/RedRose-Bold.ttf");
     font-weight: 700;
-    cursor: pointer;
+}
+
+.start-screen {
+    position: relative;
+    min-height: 100vh;
+    background-color: #2b2d2c;
+    color: white;
+    overflow: hidden;
+
+    &__headline {
+        position: absolute;
+        top: 339px;
+        left: 225px;
+        width: 991px;
+    }
+
+    p {
+        margin: 0;
+        font-family: "Almarai", sans-serif;
+        font-size: 48px;
+        font-weight: 400;
+    }
+
+    h1 {
+        margin: 16px 0 0;
+        font-family: "Red Rose", sans-serif;
+        font-size: 140px;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    &__button {
+        position: absolute;
+        top: 653px;
+        left: 595px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 24px;
+        border: none;
+        background-color: #f0ea6e;
+        cursor: pointer;
+
+        img {
+            display: block;
+            width: 32px;
+            height: 32px;
+        }
+
+        span {
+            font-family: "Red Rose", sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+        }
+    }
+
+    &__image {
+        pointer-events: none;
+        position: relative;
+        top: 546px;
+        left: -18px;
+    }
 }

@@ -16,6 +16,7 @@ function showStartScreen() {
 }
 
 function showSettings() {
+    console.log("showSettings läuft");
     const appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();

@@ -1,13 +1,20 @@
 export function renderStartScreen() {
     return `
         <section class="start-screen">
-            <p>It's playtime.</p>
-            <h1>Ready to play?</h1>
-            <button class="start-screen__button" id="play-button">
-                <span>🎮</span>
-                <span>Play</span>
-                <span>→</span>
-            </button>
+            <main>
+                <div class="start-screen__headline">
+                    <p>It's playtime.</p>
+                    <h1>Ready to play?</h1>
+                </div>
+                <button class="start-screen__button" id="play-button">
+                    <img src="/memory/icons/stadia_controllermini.svg" alt="Controller">
+                    <span>Play</span>
+                    <img src="/memory/icons/Arrow 1mini.svg" alt="arrow next">
+                </button>
+                <div class="start-screen__image">
+                    <img src="/memory/icons/stadia_controller.svg" alt="Controller">
+                </div>
+            </main>
         </section>
     `;
 }
