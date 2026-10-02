@@ -24,58 +24,50 @@ export function renderSettings() {
         <section class="settings">
             <h2>Settings</h2>
 
-            <div class="settings__group">
-                <h3>Game themes</h3>
-                <label>
-                    <input type="radio" name="theme" value="code" checked>
-                    Code theme
-                </label>
-                <label>
-                    <input type="radio" name="theme" value="gaming">
-                    Gaming theme
-                </label>
+            <div class="settings__content">
+                <div class="settings__options">
+                    ${renderThemeSettings()}
+                    ${renderPlayerSettings()}
+                    ${renderBoardSettings()}
+                </div>
 
-                <label>
-                    <input type="radio" name="theme" value="projects">
-                    DA Projects theme
-                </label>
-
-                <label>
-                    <input type="radio" name="theme" value="food">
-                    Foods theme
-                </label>
+                <div class="settings__preview">
+                </div>
             </div>
-
-            <h3>Choose player</h3>
-            <label>
-                <input type="radio" name="player" value="blue" checked>
-                Blue
-            </label>
-
-            <label>
-                <input type="radio" name="player" value="orange">
-                Orange
-            </label>
-
-            <h3>Board Size</h3>
-                <label>
-                    <input type="radio" name="board" value="16"checked>
-                    16 cards
-                </label>
-
-                <label>
-                    <input type="radio" name="board" value="24">
-                    24 cards
-                </label>
-
-                <label>
-                    <input type="radio" name="board" value="36">
-                    36 cards
-                </label>
-            <button id="start-game-button">
-                Start
-            </button>
         </section>
+    `;
+}
+
+function renderThemeSettings() {
+    return `
+        <div class="settings__group">
+            <h3>Game themes</h3>
+            <label><input type="radio" name="theme" value="code" checked> Code vibes theme</label>
+            <label><input type="radio" name="theme" value="gaming"> Gaming theme</label>
+            <label><input type="radio" name="theme" value="projects"> DA Projects theme</label>
+            <label><input type="radio" name="theme" value="food"> Foods theme</label>
+        </div>
+    `;
+}
+
+function renderPlayerSettings() {
+    return `
+        <div class="settings__group">
+            <h3>Choose player</h3>
+            <label><input type="radio" name="player" value="blue" checked> Blue</label>
+            <label><input type="radio" name="player" value="orange"> Orange</label>
+        </div>
+    `;
+}
+
+function renderBoardSettings() {
+    return `
+        <div class="settings__group">
+            <h3>Board size</h3>
+            <label><input type="radio" name="board" value="16" checked> 16 cards</label>
+            <label><input type="radio" name="board" value="24"> 24 cards</label>
+            <label><input type="radio" name="board" value="36"> 36 cards</label>
+        </div>
     `;
 }
 
