@@ -22,8 +22,10 @@ export function renderStartScreen() {
 export function renderSettings() {
     return `
         <section class="settings">
-            <h2>Settings</h2>
-
+            <div class="settings__headline">
+                <h2>Settings</h2>
+                <span></span>
+            </div>
             <div class="settings__content">
                 <div class="settings__options">
                     ${renderThemeSettings()}
