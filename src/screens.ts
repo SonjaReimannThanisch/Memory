@@ -31,7 +31,22 @@ export function renderSettings() {
                     ${renderBoardSettings()}
                 </div>
 
-                <div class="settings__preview">
+                <div class="settings__preview-area">
+                    <div class="settings__preview">
+                        <img src="/memory/icons/Frame 629.svg" alt="preview">
+                    </div>
+
+                    <div class="settings__preview-bar">
+                        <span>Game theme</span>
+                        <span class="settings__divider"></span>
+                        <span>Player</span>
+                        <span class="settings__divider"></span>
+                        <span>Board size</span>
+                        <button id="start-game-button">
+                            <img src="/memory/icons/smart_display.svg" alt="smart display">
+                            <h4>Start</h4>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -41,7 +56,10 @@ export function renderSettings() {
 function renderThemeSettings() {
     return `
         <div class="settings__group">
-            <h3>Game themes</h3>
+            <h3>
+                <img src="/memory/icons/palette.svg" alt="palette">
+                Game themes
+            </h3>
             <label><input type="radio" name="theme" value="code" checked> Code vibes theme</label>
             <label><input type="radio" name="theme" value="gaming"> Gaming theme</label>
             <label><input type="radio" name="theme" value="projects"> DA Projects theme</label>
@@ -53,7 +71,10 @@ function renderThemeSettings() {
 function renderPlayerSettings() {
     return `
         <div class="settings__group">
-            <h3>Choose player</h3>
+            <h3>
+                <img src="/memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
+                Choose player
+            </h3>
             <label><input type="radio" name="player" value="blue" checked> Blue</label>
             <label><input type="radio" name="player" value="orange"> Orange</label>
         </div>
@@ -63,7 +84,10 @@ function renderPlayerSettings() {
 function renderBoardSettings() {
     return `
         <div class="settings__group">
-            <h3>Board size</h3>
+            <h3>
+                <img src="/memory/icons/style.svg" alt="grid">
+                Board size
+            </h3>
             <label><input type="radio" name="board" value="16" checked> 16 cards</label>
             <label><input type="radio" name="board" value="24"> 24 cards</label>
             <label><input type="radio" name="board" value="36"> 36 cards</label>
