@@ -1,6 +1,6 @@
 .settings {
     min-height: 100vh;
-    padding: 120px 160px;
+    padding: 120px 170px;
     background-color: #fff;
     color: #2b2d2c;
 
@@ -40,26 +40,27 @@
 
     label:has(input[name="theme"]:checked) {
         &::after {
-            content: "◆";
-            width: 60px;
-            margin-left: 20px;
-            border-top: 3px solid #f0ea6e;
-            color: #f0ea6e;
-            font-size: 28px;
-            line-height: 0;
-            text-align: right;
+            content: "";
+            position: relative;
+            width: 41px;
+            height: 3px;
+            margin-left: 10px;
+            background-color: #f0ea6e;
+            flex-shrink: 0;
         }
     }
 
     label:has(input[name="theme"]:checked) {
-        &::after {
+        position: relative;
+
+        &::before {
             content: "";
-            width: 60px;
-            height: 10px;
-            margin-left: 10px;
-            background:
-                linear-gradient(#f0ea6e, #f0ea6e) left center / 55px 2px no-repeat,
-                linear-gradient(45deg, #f0ea6e 50%, transparent 50%) right center / 10px 10px no-repeat;
+            position: absolute;
+            left: 100%;
+            width: 14px;
+            height: 14px;
+            background-color: #f0ea6e;
+            transform: rotate(45deg);
         }
     }
 
@@ -90,7 +91,8 @@
     &__content {
         display: flex;
         justify-content: space-between;
-        max-width: 1100px;
+        // width: calc(100vw - 340px);
+        width: 1103px;
     }
 
     &__options {
@@ -108,12 +110,12 @@
     &__preview-area {
         display: flex;
         flex-direction: column;
+        align-items: flex-end;
         gap: 24px;
     }
 
     &__preview {
         display: flex;
-        align-self: end;
 
         img {
             width: 460px;
@@ -125,11 +127,10 @@
     &__preview-bar {
         display: flex;
         align-items: center;
-        // width: 546.08px;
         width: fit-content;
         height: 81px;
         gap: 24px;
-        padding: 14px 20px 14px 20px;
+        padding: 14px 20px;
         background-color: #f6f6f6;
         font-family: "Almarai", sans-serif;
         font-size: 20px;
