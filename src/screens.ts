@@ -24,7 +24,9 @@ export function renderSettings() {
         <section class="settings">
             <div class="settings__headline">
                 <h2>Settings</h2>
-                <span></span>
+                <span class="settings__selection-line">
+                    <span></span>
+                </span>
             </div>
             <div class="settings__content">
                 <div class="settings__options">

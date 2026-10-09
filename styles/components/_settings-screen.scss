@@ -48,10 +48,18 @@
             font-size: 28px;
             line-height: 0;
             text-align: right;
-            background: linear-gradient(
-                #f0ea6e,
-                #f0ea6e
-            ) left center / calc(100% - 6px) 2px no-repeat;
+        }
+    }
+
+    label:has(input[name="theme"]:checked) {
+        &::after {
+            content: "";
+            width: 60px;
+            height: 10px;
+            margin-left: 10px;
+            background:
+                linear-gradient(#f0ea6e, #f0ea6e) left center / 55px 2px no-repeat,
+                linear-gradient(45deg, #f0ea6e 50%, transparent 50%) right center / 10px 10px no-repeat;
         }
     }
 
