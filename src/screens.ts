@@ -117,11 +117,15 @@ export function renderGame() {
                 </div>
 
                 <div class="game-header__current-player">
-                    Current Player
+                    <span>
+                        Current Player:
+                    </span>
+                    <img src="/memory/icons/label.svg" alt="label-blue">
                 </div>
 
                 <button class="game-header__exit">
-                    Exit Game
+                    <img src="/memory/icons/move_item.svg" alt="">
+                    <span>Exit</span>
                 </button>
             </header>
 

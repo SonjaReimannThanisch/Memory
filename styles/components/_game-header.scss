@@ -15,11 +15,7 @@
         background-color: #86e9d633;
         align-items: center;
         gap: 20px;
-        padding-top: 17px;
-        padding-right: 20px;
-        padding-bottom: 17px;
-        padding-left: 20px;
-
+        padding: 17px 20px;
     }
 
     &__score-player {
@@ -45,8 +41,43 @@
 
     }
 
+    &__current-player {
+        font-family: "Red Rose", sans-serif;
+        font-weight: 200;
+        font-size: 26px;
+        color: #FFFFFF;
+
+        img {
+            width: 29px;
+            height: 24px;
+        }
+    }
+
     &__exit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 207px;
+        height: 62px;
+        font-family: "Red Rose", sans-serif;
+        font-size: 24px;
+        color: #FFFFFF;
         border: none;
         cursor: pointer;
+        background-color: #86e9d633;
+        gap: 10px;;
+        padding: 16px 24px;
+
+        span {
+            padding-bottom: 2px;
+        }
+
+
+        img {
+            width: 25.75px;
+            height: 22.5px;
+            top: 19.75px;
+            left: 27.75px;
+        }
     }
 }
