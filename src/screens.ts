@@ -103,14 +103,17 @@ export function renderGame() {
     return `
         <section class="game">
             <header class="game-header">
-                <div class="game-header__score-player">
-                    <span>Blue</span>
-                    <span id="blue-score">0</span>
-                </div>
-
-                <div class="game-header__score-player">
-                    <span>Orange</span>
-                    <span id="orange-score">0</span>
+                <div class="game-header__score">
+                    <div class="game-header__score-player">
+                        <img src="/memory/icons/label.svg" alt="label-blue">
+                        <span>Blue</span>
+                        <span id="blue-score">0</span>
+                    </div>
+                    <div class="game-header__score-player two">
+                        <img src="/memory/icons/labelOrange.svg" alt="label-orange">
+                        <span>Orange</span>
+                        <span>0</span>
+                    </div>
                 </div>
 
                 <div class="game-header__current-player">
