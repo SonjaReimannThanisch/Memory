@@ -1,7 +1,11 @@
 #field {
     display: grid;
     grid-template-columns: repeat(var(--columns), 120px);
-    gap: 12px;
+    gap: 16px;
     width: fit-content;
-    margin: 160px auto 0;
+    margin: 54px auto 0;
+}
+
+.game {
+    margin-top: 41px;
 }

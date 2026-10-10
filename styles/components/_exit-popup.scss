@@ -1,0 +1,41 @@
+.exit-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #00000066;
+    z-index: 100;
+    font-family: "Red Rose", sans-serif;
+    font-weight: 700;
+}
+
+.exit-popup {
+    width: 539px;
+    padding: 32px;
+    background: #ffffff;
+    text-align: center;
+
+
+    h3 {
+        color: #303131;
+        font-size: 32px;
+        margin-bottom: 32px;
+    }
+
+    button {
+        padding: 16px 24px;
+        border: 1px solid #50cbb8;
+        background: #ffffff;
+        color: #50cbb8;
+        cursor: pointer;
+        font-family: "Red Rose", sans-serif;
+        font-weight: 700;
+    }
+
+    #back-to-game {
+        background: #50cbb8;
+        color: #ffffff;
+        margin-right: 12px;
+    }
+}

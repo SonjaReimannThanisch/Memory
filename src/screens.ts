@@ -124,12 +124,24 @@ export function renderGame() {
                 </div>
 
                 <button class="game-header__exit">
-                    <img src="/memory/icons/move_item.svg" alt="">
-                    <span>Exit</span>
+                    <img src="/memory/icons/move_item.svg" alt="Exit">
+                    <span>Exit game</span>
                 </button>
             </header>
 
             <section id="field"></section>
         </section>
+    `;
+}
+
+export function renderExitPopup() {
+    return `
+        <div class="exit-overlay">
+            <div class="exit-popup">
+                <h3>Are you sure you want to quit the game?</h3>
+                <button id="back-to-game">Back to game</button>
+                <button id="confirm-exit">Exit game</button>
+            </div>
+        </div>
     `;
 }

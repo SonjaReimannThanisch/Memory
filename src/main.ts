@@ -1,7 +1,7 @@
 import "../styles/style.scss";
 import { createCards } from "./card";
 import { bindCardFlip } from "./game";
-import { renderGame, renderSettings, renderStartScreen } from "./screens";
+import { renderExitPopup, renderGame, renderSettings, renderStartScreen } from "./screens";
 
 function init() {
     showStartScreen();
@@ -37,6 +37,7 @@ function showGame(boardSize: number, player: string) {
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderGame();
+    bindExitButton();
     let fieldRef = document.getElementById("field");
     if (!fieldRef) return;
     setupGame(fieldRef, boardSize, player);
@@ -62,8 +63,36 @@ function getPlayer() {
 }
 
 function setCurrentPlayer(player: string) {
-    let playerRef = document.querySelector(".game-header__current-player");
-    if (playerRef) playerRef.textContent = `Current Player: ${player}`;
+    const labelRef = document.querySelector(
+        ".game-header__current-player img"
+    ) as HTMLImageElement;
+    if (!labelRef) return;
+    labelRef.src = player === "blue"
+        ? "/memory/icons/label.svg"
+        : "/memory/icons/labelOrange.svg";
+}
+
+function bindExitButton() {
+    const exitRef = document.querySelector(".game-header__exit");
+    exitRef?.addEventListener("click", showExitPopup);
+}
+
+function showExitPopup() {
+    let gameRef = document.querySelector(".game");
+    gameRef?.insertAdjacentHTML("beforeend", renderExitPopup());
+    bindExitPopupButtons();
+}
+
+function bindExitPopupButtons() {
+    let backRef = document.getElementById("back-to-game");
+    let exitRef = document.getElementById("confirm-exit");
+
+    backRef?.addEventListener("click", closeExitPopup);
+    exitRef?.addEventListener("click", showSettings);
+}
+
+function closeExitPopup() {
+    document.querySelector(".exit-overlay")?.remove();
 }
 
 init();
