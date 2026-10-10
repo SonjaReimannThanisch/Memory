@@ -3,9 +3,13 @@ let secondCard: HTMLElement | null = null;
 let currentPlayer = "";
 let blueScore = 0;
 let orangeScore = 0;
+let matchedPairs = 0;
+let totalPairs = 0;
 
 export function bindCardFlip(fieldRef: HTMLElement, player: string) {
     currentPlayer = player;
+    totalPairs = fieldRef.querySelectorAll(".card").length / 2;
+    matchedPairs = 0;
     fieldRef.addEventListener("click", (event) => {
         let target = event.target as HTMLElement;
         let card = target.closest(".card") as HTMLElement | null;
@@ -14,26 +18,31 @@ export function bindCardFlip(fieldRef: HTMLElement, player: string) {
 }
 
 function selectCard(card: HTMLElement) {
+    if (secondCard || card.classList.contains("is-flipped")) return;
     if (!firstCard) {
         firstCard = card;
         card.classList.add("is-flipped");
         return;
     }
-    if (!secondCard && card !== firstCard) {
-        secondCard = card;
-        card.classList.add("is-flipped");
-        checkCards();
-    }
+    secondCard = card;
+    card.classList.add("is-flipped");
+    checkCards();
 }
 
 function checkCards() {
     if (!firstCard || !secondCard) return;
     if (firstCard.dataset.value === secondCard.dataset.value) {
         addPoint();
+        matchedPairs++;
         resetSelection();
+        if (matchedPairs === totalPairs) endGame();
         return;
     }
     setTimeout(resetCards, 1500);
+}
+
+function endGame() {
+    console.log("Game over!");
 }
 
 function addPoint() {
