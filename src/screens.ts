@@ -112,7 +112,7 @@ export function renderGame() {
                     <div class="game-header__score-player two">
                         <img src="/memory/icons/labelOrange.svg" alt="label-orange">
                         <span>Orange</span>
-                        <span>0</span>
+                        <span id="orange-score">0</span>
                     </div>
                 </div>
 

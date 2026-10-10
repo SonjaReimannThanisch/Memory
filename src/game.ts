@@ -48,9 +48,21 @@ function resetCards() {
     firstCard?.classList.remove("is-flipped");
     secondCard?.classList.remove("is-flipped");
     resetSelection();
+    switchPlayer();
 }
 
 function resetSelection() {
     firstCard = null;
     secondCard = null;
+}
+
+function switchPlayer() {
+    currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
+    let labelRef = document.querySelector(
+        ".game-header__current-player img"
+    ) as HTMLImageElement;
+    if (!labelRef) return;
+    labelRef.src = currentPlayer === "blue"
+        ? "/memory/icons/label.svg"
+        : "/memory/icons/labelOrange.svg";
 }
