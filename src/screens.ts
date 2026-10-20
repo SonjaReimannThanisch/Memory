@@ -169,3 +169,19 @@ export function renderGameOver(blue: number, orange: number) {
         </section>
     `;
 }
+
+export function renderWinner(blue: number, orange: number) {
+    let winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
+
+    return `
+        <section class="winner winner--${winner}">
+            ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
+            <div class="winner__content">
+                <p>${winner === "draw" ? "It's a" : "The winner is"}</p>
+                <h1>${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}</h1>
+                <img class="winner__icon" src="/memory/icons/${winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn.svg"}" alt="">
+                <button id="back-to-start">Back to start</button>
+            </div>
+        </section>
+    `;
+}

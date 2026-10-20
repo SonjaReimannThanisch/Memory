@@ -1,17 +1,24 @@
 import "../styles/style.scss";
 import { createCards } from "./card";
 import { bindCardFlip } from "./game";
-import { renderExitPopup, renderGame, renderGameOver, renderSettings, renderStartScreen } from "./screens";
+import { renderExitPopup, renderGame, renderWinner, renderSettings, renderStartScreen } from "./screens";
 
 function init() {
     // showStartScreen();
-    showGameOverPreview();
+    // showGameOverPreview();
+    showWinnerPreview();
 }
 
-function showGameOverPreview() {
+// function showGameOverPreview() {
+//     const appRef = document.getElementById("app");
+//     if (!appRef) return;
+//     appRef.innerHTML = renderGameOver(10, 16);
+// }
+
+function showWinnerPreview() {
     const appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderGameOver(10, 16);
+    appRef.innerHTML = renderWinner(6, 2);
 }
 
 function showStartScreen() {
