@@ -54,10 +54,10 @@ function showStartScreen() {
 
 function showSettings() {
     console.log("showSettings läuft");
-    const appRef = document.getElementById("app");
+    let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
-    const startButtonRef = document.getElementById("start-game-button");
+    let startButtonRef = document.getElementById("start-game-button");
     startButtonRef?.addEventListener("click", () => {
         showGame(getBoardSize(), getPlayer() );
     });
@@ -100,7 +100,7 @@ function getPlayer() {
 }
 
 function setCurrentPlayer(player: string) {
-    const labelRef = document.querySelector(
+    let labelRef = document.querySelector(
         ".game-header__current-player img"
     ) as HTMLImageElement;
     if (!labelRef) return;
@@ -110,7 +110,7 @@ function setCurrentPlayer(player: string) {
 }
 
 function bindExitButton() {
-    const exitRef = document.querySelector(".game-header__exit");
+    let exitRef = document.querySelector(".game-header__exit");
     exitRef?.addEventListener("click", showExitPopup);
 }
 
