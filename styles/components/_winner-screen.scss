@@ -62,6 +62,11 @@
         font-weight: 700;
     }
 
+    &--blue .winner__content,
+    &--orange .winner__content {
+        transform: translateY(120px);
+    }
+
     &--blue h1 {
         color: #29b6ff;
     }
