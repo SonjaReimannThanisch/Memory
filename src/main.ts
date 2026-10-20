@@ -1,10 +1,17 @@
 import "../styles/style.scss";
 import { createCards } from "./card";
 import { bindCardFlip } from "./game";
-import { renderExitPopup, renderGame, renderSettings, renderStartScreen } from "./screens";
+import { renderExitPopup, renderGame, renderGameOver, renderSettings, renderStartScreen } from "./screens";
 
 function init() {
-    showStartScreen();
+    // showStartScreen();
+    showGameOverPreview();
+}
+
+function showGameOverPreview() {
+    const appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderGameOver(10, 16);
 }
 
 function showStartScreen() {

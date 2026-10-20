@@ -1,3 +1,5 @@
+import { renderGameOver } from "./screens";
+
 let firstCard: HTMLElement | null = null;
 let secondCard: HTMLElement | null = null;
 let currentPlayer = "";
@@ -43,6 +45,9 @@ function checkCards() {
 
 function endGame() {
     console.log("Game over!");
+    let appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderGameOver(blueScore, orangeScore);
 }
 
 function addPoint() {

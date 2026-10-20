@@ -145,3 +145,27 @@ export function renderExitPopup() {
         </div>
     `;
 }
+
+export function renderGameOver(blue: number, orange: number) {
+    return `
+        <section class="game-over">
+            <div class="game-over__heading">
+                <h1 class="game-over__title-white" aria-hidden="true">Game over</h1>
+                <h1 class="game-over__title">Game over</h1>
+            </div>
+            <div class="game-over__result">
+                <p>Final score</p>
+                <div class="game-over__score">
+                    <div class="game-over__score-player">
+                        <img src="/memory/icons/label.svg" alt="label-blue">
+                        <span>Blue ${blue}</span>
+                    </div>
+                    <div class="game-over__score-player two">
+                        <img src="/memory/icons/labelOrange.svg" alt="label-orange">
+                        <span>Orange ${orange}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    `;
+}
