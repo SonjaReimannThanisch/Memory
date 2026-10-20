@@ -178,8 +178,13 @@ export function renderWinner(blue: number, orange: number) {
             ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
             <div class="winner__content">
                 <p>${winner === "draw" ? "It's a" : "The winner is"}</p>
-                <h1>${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}</h1>
-                <img class="winner__icon" src="/memory/icons/${winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn.svg"}" alt="">
+                <div class="winner__heading">
+                <h1 class="winner__title-shadow" aria-hidden="true">
+                        ${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}
+                    </h1>
+                    <h1>${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}</h1>
+                </div>
+                <img class="winner__icon" src="/memory/icons/${winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg"}" alt="">
                 <button id="back-to-start">Back to start</button>
             </div>
         </section>

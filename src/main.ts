@@ -18,7 +18,7 @@ function init() {
 function showWinnerPreview() {
     const appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderWinner(6, 2);
+    appRef.innerHTML = renderWinner(6, 6);
 }
 
 function showStartScreen() {
