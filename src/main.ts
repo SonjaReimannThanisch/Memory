@@ -1,12 +1,19 @@
 import "../styles/style.scss";
 import { createCards } from "./card";
 import { bindCardFlip } from "./game";
-import { renderExitPopup, renderGame, renderWinner, renderSettings, renderStartScreen } from "./screens";
+import {
+    renderExitPopup,
+    renderGame,
+    renderGameOver,
+    renderWinner,
+    renderSettings,
+    renderStartScreen
+} from "./screens";
 
 function init() {
-    // showStartScreen();
+    showStartScreen();
     // showGameOverPreview();
-    showWinnerPreview();
+    // showWinnerPreview();
 }
 
 // function showGameOverPreview() {
@@ -16,9 +23,25 @@ function init() {
 // }
 
 function showWinnerPreview() {
-    const appRef = document.getElementById("app");
+    let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderWinner(2, 6);
+    appRef.innerHTML = renderWinner(4, 4);
+    bindBackToStart();
+}
+
+export function showGameResults(blue: number, orange: number) {
+    let appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderGameOver(blue, orange);
+    setTimeout(() => {
+        appRef.innerHTML = renderWinner(blue, orange);
+        bindBackToStart();
+    }, 1500);
+}
+
+function bindBackToStart() {
+    let buttonRef = document.getElementById("back-to-start");
+    buttonRef?.addEventListener("click", showStartScreen);
 }
 
 function showStartScreen() {
@@ -61,7 +84,7 @@ function setupGame(fieldRef: HTMLElement, boardSize: number, player: string) {
     setBoardSize(fieldRef, boardSize);
     setCurrentPlayer(player);
     createCards(fieldRef, boardSize);
-    bindCardFlip(fieldRef, player);
+    bindCardFlip(fieldRef, player, showGameResults);
 }
 
 function setBoardSize(fieldRef: HTMLElement, boardSize: number) {
