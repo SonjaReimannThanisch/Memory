@@ -54,3 +54,13 @@
         transform: rotateY(180deg);
     }
 }
+
+.game--projects {
+  .card__face--front {
+    background: linear-gradient(212.26deg, #38a5c8 29.42%, #176a88 123.94%);
+  }
+
+  .card__face--back {
+    background-color: #eaf5fa;
+  }
+}

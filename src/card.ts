@@ -19,8 +19,29 @@ const cardValues = [
     "icons/Javascript Logo 1.svg",
 ];
 
-export function createCards(fieldRef: HTMLElement, amount: number) {
-    let cards = createCardPairs(amount);
+const projectValues = [
+    "icons_bright/00_How to order icons_bowl.svg",
+    "icons_bright/00_How to order icons_eggs.svg",
+    "icons_bright/00_How to order icons_steam.svg",
+    "icons_bright/basket.svg",
+    "icons_bright/canban.svg",
+    "icons_bright/cherryblossom.svg",
+    "icons_bright/coin.svg",
+    "icons_bright/cook.svg",
+    "icons_bright/dabubble.svg",
+    "icons_bright/dabubble.svg",
+    "icons_bright/emoji.svg",
+    "icons_bright/icons buttons.svg",
+    "icons_bright/join.svg",
+    "icons_bright/pokedex.svg",
+    "icons_bright/Poll app.svg",
+    "icons_bright/polloloco.svg",
+    "icons_bright/shark.svg",
+    "icons_bright/Vapp.svg",
+]
+
+export function createCards(fieldRef: HTMLElement, amount: number, theme: string): void {
+    let cards = createCardPairs(amount, theme);
     cards.forEach((value) => {
         fieldRef.innerHTML += createCard(value);
     });
@@ -41,10 +62,14 @@ export function createCard(value: string) {
     `;
 }
 
-function createCardPairs(amount: number) {
-    let values = shuffleArray([...cardValues]);
-    let selected = values.slice(0, amount / 2);
-    return shuffleArray([...selected, ...selected]);
+function createCardPairs(amount: number, theme: string): string[] {
+  const values = shuffleArray([...getCardValues(theme)]);
+  const selected = values.slice(0, amount / 2);
+  return shuffleArray([...selected, ...selected]);
+}
+
+function getCardValues(theme: string):string[] {
+    return theme === "projects" ? projectValues : cardValues;
 }
 
 function shuffleArray(array: string[]) {
@@ -54,3 +79,4 @@ function shuffleArray(array: string[]) {
     }
     return array;
 }
+

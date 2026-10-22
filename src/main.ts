@@ -59,7 +59,7 @@ function showSettings() {
     appRef.innerHTML = renderSettings();
     let startButtonRef = document.getElementById("start-game-button");
     startButtonRef?.addEventListener("click", () => {
-        showGame(getBoardSize(), getPlayer() );
+        showGame(getBoardSize(), getPlayer(), getTheme());
     });
 }
 
@@ -70,20 +70,28 @@ function getBoardSize() {
     return Number(boardRef.value);
 }
 
-function showGame(boardSize: number, player: string) {
+function showGame(boardSize: number, player: string, theme: string) {
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderGame();
+    document.querySelector(".game")?.classList.add(`game--${theme}`);
     bindExitButton();
     let fieldRef = document.getElementById("field");
     if (!fieldRef) return;
-    setupGame(fieldRef, boardSize, player);
+    setupGame(fieldRef, boardSize, player, theme);
 }
 
-function setupGame(fieldRef: HTMLElement, boardSize: number, player: string) {
+function getTheme(): string {
+    let themeRef = document.querySelector(
+        'input[name="theme"]:checked'
+    ) as HTMLInputElement;
+    return themeRef.value;
+}
+
+function setupGame(fieldRef: HTMLElement, boardSize: number, player: string, theme: string): void {
     setBoardSize(fieldRef, boardSize);
     setCurrentPlayer(player);
-    createCards(fieldRef, boardSize);
+    createCards(fieldRef, boardSize, theme);
     bindCardFlip(fieldRef, player, showGameResults);
 }
 
