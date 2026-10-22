@@ -10,6 +10,7 @@ import {
     renderStartScreen
 } from "./screens";
 
+
 function init() {
     showStartScreen();
     // showGameOverPreview();
@@ -73,7 +74,7 @@ function getBoardSize() {
 function showGame(boardSize: number, player: string, theme: string) {
     let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderGame();
+    appRef.innerHTML = renderGame(theme);
     document.querySelector(".game")?.classList.add(`game--${theme}`);
     bindExitButton();
     let fieldRef = document.getElementById("field");
@@ -90,9 +91,9 @@ function getTheme(): string {
 
 function setupGame(fieldRef: HTMLElement, boardSize: number, player: string, theme: string): void {
     setBoardSize(fieldRef, boardSize);
-    setCurrentPlayer(player);
+    setCurrentPlayer(player, theme);
     createCards(fieldRef, boardSize, theme);
-    bindCardFlip(fieldRef, player, showGameResults);
+    bindCardFlip(fieldRef, player, showGameResults, theme);
 }
 
 function setBoardSize(fieldRef: HTMLElement, boardSize: number) {
@@ -107,14 +108,20 @@ function getPlayer() {
     return playerRef.value;
 }
 
-function setCurrentPlayer(player: string) {
+function setCurrentPlayer(player: string, theme: string): void {
     let labelRef = document.querySelector(
         ".game-header__current-player img"
     ) as HTMLImageElement;
     if (!labelRef) return;
-    labelRef.src = player === "blue"
-        ? "/memory/icons/label.svg"
-        : "/memory/icons/labelOrange.svg";
+    labelRef.src = getPlayerIcon(player, theme);
+}
+
+export function getPlayerIcon(player: string, theme: string): string {
+    let icon = player === "blue"
+        ? "chess_pawn_blue_s.svg"
+        : "chess_pawn_orange_s.svg";
+    if (theme === "projects") return `/memory/icons_bright/${icon}`;
+    return `/memory/icons/${player === "blue" ? "label.svg" : "labelOrange.svg"}`;
 }
 
 function bindExitButton() {

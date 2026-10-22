@@ -99,18 +99,25 @@ function renderBoardSettings() {
     `;
 }
 
-export function renderGame() {
+export function renderGame(theme: string) {
+    let blueIcon = theme === "projects"
+        ? "/memory/icons_bright/chess_pawn_blue_s.svg"
+        : "/memory/icons/label.svg";
+
+    let orangeIcon = theme === "projects"
+        ? "/memory/icons_bright/chess_pawn_orange_s.svg"
+        : "/memory/icons/labelOrange.svg";
     return `
         <section class="game">
             <header class="game-header">
                 <div class="game-header__score">
                     <div class="game-header__score-player">
-                        <img src="/memory/icons/label.svg" alt="label-blue">
+                        <img src="${blueIcon}" alt="Blue">
                         <span>Blue</span>
                         <span id="blue-score">0</span>
                     </div>
                     <div class="game-header__score-player two">
-                        <img src="/memory/icons/labelOrange.svg" alt="label-orange">
+                        <img src="${orangeIcon}" alt="Orange">
                         <span>Orange</span>
                         <span id="orange-score">0</span>
                     </div>
@@ -120,7 +127,7 @@ export function renderGame() {
                     <span>
                         Current Player:
                     </span>
-                    <img src="/memory/icons/label.svg" alt="label-blue">
+                    <img src="${blueIcon}" alt="Current player">
                 </div>
 
                 <button class="game-header__exit">

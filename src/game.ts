@@ -1,4 +1,5 @@
 import { renderGameOver } from "./screens";
+import { getPlayerIcon } from "./main";
 
 let firstCard: HTMLElement | null = null;
 let secondCard: HTMLElement | null = null;
@@ -8,6 +9,7 @@ let orangeScore = 0;
 let matchedPairs = 0;
 let totalPairs = 0;
 let onGameOver: (blue: number, orange: number) => void;
+let currentTheme = "code";
 
 // export function bindCardFlip(fieldRef: HTMLElement, player: string) {
 //     currentPlayer = player;
@@ -23,8 +25,10 @@ let onGameOver: (blue: number, orange: number) => void;
 export function bindCardFlip(
     fieldRef: HTMLElement,
     player: string,
-    onFinish: (blue: number, orange: number) => void
-) {
+    onFinish: (blue: number, orange: number) => void,
+    theme: string
+): void {
+    currentTheme = theme;
     resetGame(fieldRef, player);
     onGameOver = onFinish;
     fieldRef.addEventListener("click", handleCardClick);
@@ -100,7 +104,5 @@ function switchPlayer() {
         ".game-header__current-player img"
     ) as HTMLImageElement;
     if (!labelRef) return;
-    labelRef.src = currentPlayer === "blue"
-        ? "/memory/icons/label.svg"
-        : "/memory/icons/labelOrange.svg";
+    labelRef.src = getPlayerIcon(currentPlayer, currentTheme);
 }

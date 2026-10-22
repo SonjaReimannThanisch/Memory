@@ -16,6 +16,18 @@
     font-weight: 700;
 }
 
+@font-face {
+    font-family: "Figtree";
+    src: url("/memory/fonts/Figtree-Regular.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Figtree";
+    src: url("/memory/fonts/Figtree-Bold.woff2") format("woff2");
+    font-weight: 700;
+}
+
 .start-screen {
     position: relative;
     min-height: 100vh;

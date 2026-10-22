@@ -29,7 +29,7 @@ const projectValues = [
     "icons_bright/coin.svg",
     "icons_bright/cook.svg",
     "icons_bright/dabubble.svg",
-    "icons_bright/dabubble.svg",
+    "icons_bright/ehmapp.svg",
     "icons_bright/emoji.svg",
     "icons_bright/icons buttons.svg",
     "icons_bright/join.svg",
