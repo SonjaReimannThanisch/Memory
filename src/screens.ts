@@ -200,7 +200,7 @@ export function renderWinner(blue: number, orange: number, theme = "code") {
                     <h1>${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}</h1>
                 </div>
                 <img class="winner__icon" src="/memory/${iconPath}/${icon}" alt="">
-                <button id="back-to-start">Back to start</button>
+                <button id="back-to-start">${theme === "projects" ? "Home" : "Back to start"}</button>
             </div>
         </section>
     `;
