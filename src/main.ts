@@ -27,7 +27,7 @@ function init() {
 function showWinnerPreview() {
     let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderWinner(2, 2, "projects");
+    appRef.innerHTML = renderWinner(4, 6, "projects");
     bindBackToStart();
 }
 
