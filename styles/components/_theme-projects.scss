@@ -1,19 +1,6 @@
-// .game--projects {
-
-
-
-
-
-//     .card__face--front {
-//             background: linear-gradient(212.26deg, #38a5c8 29.42%, #1E7594 123.94%);
-//     }
-
-//     .card__face--back {
-//         background-color: #eaf5fa;
-//     }
-
-// }
-
+body:has(.game--projects) {
+    background-color: #fff;
+}
 
 .game--projects {
     background-color: #ffffff;
@@ -40,38 +27,56 @@
     }
 
     .game-header__score {
+        width: auto;
         height: 54px;
+        padding: 0 16px;
+        gap: 40px;
         background-color: #fff;
         border-radius: 10px;
         display: flex;
         align-items: center;
+        box-sizing: border-box;
     }
 
     .game-header__score-player {
         gap: 6px;
+        font-size: 30px;
+        font-weight: 700;
+        color: #097FC5;
+    }
+
+    .game-header__score-player:first-child {
+        order: 2;
+    }
+
+    .game-header__score-player.two {
+        order: 1;
+        color: #EA6900;
+;
     }
 
     .game-header__score-player img {
         width: 20px;
-        height: 20px;
+        height: 25px;
     }
 
     .game-header__current-player {
         color: #217b9b;
-        font-size: 20px;
+        font-size: 32px;
         font-weight: 700;
+        gap: 18px;
 
         img {
-            width: 20px;
-            height: 20px;
+            width: 25px;
+            height: 34px;
             padding: 0;
             filter: brightness(0) invert(1);
         }
     }
 
     .game-header__player-label {
-        width: 28px;
-        height: 28px;
+        width: 41px;
+        height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -110,5 +115,58 @@
 
     .game-header__score-player span:not([id]) {
         display: none;
+    }
+
+    .exit-popup {
+        width: 460px;
+        padding: 40px;
+        box-sizing: border-box;
+        background-color: #F0F6F9;
+        border-radius: 20px;
+        text-align: center;
+        animation: popup-in 300ms ease-out;
+    }
+
+    .exit-popup h3 {
+        color: #285466;
+        font-family: "Figtree", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 48px;
+    }
+
+    #back-to-game,
+    #confirm-exit {
+        border: none;
+        border-radius: 10px;
+        padding: 14px 20px;
+        font-family: "Figtree", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        box-shadow: 3px 3px 5px 0px #2F2E2E33;
+
+    }
+
+    #back-to-game {
+        background-color: #BFE5F2;
+        color: #1e7594;
+    }
+
+    #confirm-exit {
+        background-color: #FD8A81;
+        color: #fff;
+    }
+}
+
+@keyframes popup-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
