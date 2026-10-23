@@ -105,12 +105,13 @@ body:has(.game--projects) {
     }
 
     .card__face--front {
-            background: #1E7594;
-            border-radius: 13px;
+        background: #1E7594;
+        border-radius: 13px;
     }
 
     .card__face--back {
         background-color: #EAF2F4;
+        border-radius: 13px;
     }
 
     .game-header__score-player span:not([id]) {

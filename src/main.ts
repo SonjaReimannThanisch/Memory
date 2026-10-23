@@ -9,33 +9,34 @@ import {
     renderSettings,
     renderStartScreen
 } from "./screens";
+let currentTheme = "code";
 
 
 function init() {
-    showStartScreen();
-    // showGameOverPreview();
+    // showStartScreen();
+    showGameOverPreview();
     // showWinnerPreview();
 }
 
-// function showGameOverPreview() {
-//     const appRef = document.getElementById("app");
-//     if (!appRef) return;
-//     appRef.innerHTML = renderGameOver(10, 16);
-// }
-
-function showWinnerPreview() {
-    let appRef = document.getElementById("app");
+function showGameOverPreview() {
+    const appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderWinner(4, 4);
-    bindBackToStart();
+    appRef.innerHTML = renderGameOver(10, 16, "projects");
 }
+
+// function showWinnerPreview() {
+//     let appRef = document.getElementById("app");
+//     if (!appRef) return;
+//     appRef.innerHTML = renderWinner(4, 4, "projects");
+//     bindBackToStart();
+// }
 
 export function showGameResults(blue: number, orange: number) {
     let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderGameOver(blue, orange);
+    appRef.innerHTML = renderGameOver(blue, orange, currentTheme);
     setTimeout(() => {
-        appRef.innerHTML = renderWinner(blue, orange);
+        appRef.innerHTML = renderWinner(blue, orange, currentTheme);
         bindBackToStart();
     }, 1500);
 }
@@ -72,6 +73,7 @@ function getBoardSize() {
 }
 
 function showGame(boardSize: number, player: string, theme: string) {
+    currentTheme = theme;
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderGame(theme);
