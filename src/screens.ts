@@ -127,7 +127,9 @@ export function renderGame(theme: string) {
                     <span>
                         Current Player:
                     </span>
-                    <img src="${blueIcon}" alt="Current player">
+                    <div class="game-header__player-label">
+                        <img src="${blueIcon}" alt="Current player">
+                    </div>
                 </div>
 
                 <button class="game-header__exit">

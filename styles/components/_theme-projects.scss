@@ -47,8 +47,36 @@
         align-items: center;
     }
 
+    .game-header__score-player {
+        gap: 6px;
+    }
+
+    .game-header__score-player img {
+        width: 20px;
+        height: 20px;
+    }
+
     .game-header__current-player {
         color: #217b9b;
+        font-size: 20px;
+        font-weight: 700;
+
+        img {
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            filter: brightness(0) invert(1);
+        }
+    }
+
+    .game-header__player-label {
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #1e7594;
+        border-radius: 5px;
     }
 
     .game-header__exit {
