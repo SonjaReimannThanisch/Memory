@@ -1,10 +1,49 @@
 import "../styles/style.scss";
 import { createCards } from "./card";
 import { bindCardFlip } from "./game";
-import { renderExitPopup, renderGame, renderSettings, renderStartScreen } from "./screens";
+import {
+    renderExitPopup,
+    renderGame,
+    renderGameOver,
+    renderWinner,
+    renderSettings,
+    renderStartScreen
+} from "./screens";
+let currentTheme = "code";
+
 
 function init() {
-    showStartScreen();
+    // showStartScreen();
+    // showGameOverPreview();
+    showWinnerPreview();
+}
+
+// function showGameOverPreview() {
+//     const appRef = document.getElementById("app");
+//     if (!appRef) return;
+//     appRef.innerHTML = renderGameOver(10, 16, "projects");
+// }
+
+function showWinnerPreview() {
+    let appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderWinner(4, 6, "projects");
+    bindBackToStart();
+}
+
+export function showGameResults(blue: number, orange: number) {
+    let appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderGameOver(blue, orange, currentTheme);
+    setTimeout(() => {
+        appRef.innerHTML = renderWinner(blue, orange, currentTheme);
+        bindBackToStart();
+    }, 1500);
+}
+
+function bindBackToStart() {
+    let buttonRef = document.getElementById("back-to-start");
+    buttonRef?.addEventListener("click", showStartScreen);
 }
 
 function showStartScreen() {
@@ -17,12 +56,12 @@ function showStartScreen() {
 
 function showSettings() {
     console.log("showSettings läuft");
-    const appRef = document.getElementById("app");
+    let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
-    const startButtonRef = document.getElementById("start-game-button");
+    let startButtonRef = document.getElementById("start-game-button");
     startButtonRef?.addEventListener("click", () => {
-        showGame(getBoardSize(), getPlayer() );
+        showGame(getBoardSize(), getPlayer(), getTheme());
     });
 }
 
@@ -33,21 +72,30 @@ function getBoardSize() {
     return Number(boardRef.value);
 }
 
-function showGame(boardSize: number, player: string) {
+function showGame(boardSize: number, player: string, theme: string) {
+    currentTheme = theme;
     let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderGame();
+    appRef.innerHTML = renderGame(theme);
+    document.querySelector(".game")?.classList.add(`game--${theme}`);
     bindExitButton();
     let fieldRef = document.getElementById("field");
     if (!fieldRef) return;
-    setupGame(fieldRef, boardSize, player);
+    setupGame(fieldRef, boardSize, player, theme);
 }
 
-function setupGame(fieldRef: HTMLElement, boardSize: number, player: string) {
+function getTheme(): string {
+    let themeRef = document.querySelector(
+        'input[name="theme"]:checked'
+    ) as HTMLInputElement;
+    return themeRef.value;
+}
+
+function setupGame(fieldRef: HTMLElement, boardSize: number, player: string, theme: string): void {
     setBoardSize(fieldRef, boardSize);
-    setCurrentPlayer(player);
-    createCards(fieldRef, boardSize);
-    bindCardFlip(fieldRef, player);
+    setCurrentPlayer(player, theme);
+    createCards(fieldRef, boardSize, theme);
+    bindCardFlip(fieldRef, player, showGameResults, theme);
 }
 
 function setBoardSize(fieldRef: HTMLElement, boardSize: number) {
@@ -62,18 +110,24 @@ function getPlayer() {
     return playerRef.value;
 }
 
-function setCurrentPlayer(player: string) {
-    const labelRef = document.querySelector(
+function setCurrentPlayer(player: string, theme: string): void {
+    let labelRef = document.querySelector(
         ".game-header__current-player img"
     ) as HTMLImageElement;
     if (!labelRef) return;
-    labelRef.src = player === "blue"
-        ? "/memory/icons/label.svg"
-        : "/memory/icons/labelOrange.svg";
+    labelRef.src = getPlayerIcon(player, theme);
+}
+
+export function getPlayerIcon(player: string, theme: string): string {
+    let icon = player === "blue"
+        ? "chess_pawn_blue_s.svg"
+        : "chess_pawn_orange_s.svg";
+    if (theme === "projects") return `/memory/icons_bright/${icon}`;
+    return `/memory/icons/${player === "blue" ? "label.svg" : "labelOrange.svg"}`;
 }
 
 function bindExitButton() {
-    const exitRef = document.querySelector(".game-header__exit");
+    let exitRef = document.querySelector(".game-header__exit");
     exitRef?.addEventListener("click", showExitPopup);
 }
 

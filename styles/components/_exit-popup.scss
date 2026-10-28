@@ -15,6 +15,7 @@
     padding: 32px;
     background: #ffffff;
     text-align: center;
+    animation: move-in-bottom 300ms ease-out;
 
 
     h3 {
@@ -37,5 +38,17 @@
         background: #50cbb8;
         color: #ffffff;
         margin-right: 12px;
+    }
+}
+
+@keyframes move-in-bottom {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

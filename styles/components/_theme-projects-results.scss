@@ -1,0 +1,132 @@
+
+.game-over.theme--projects,
+.winner.theme--projects {
+    min-height: 100dvh;
+    background: #1e7594;
+    color: #fff;
+    font-family: "Figtree", sans-serif;
+    text-align: center;
+}
+
+.game-over.theme--projects {
+    gap: 104px;
+    font-family: "Figtree", sans-serif;
+
+    .game-over__title {
+        color: #FD5B4F;
+        font-size: 130px;
+        // font-size: clamp(48px, 8vw, 100px);
+        font-family: "Figtree", sans-serif;
+        text-transform: uppercase;
+        font-weight: 800;
+        text-shadow: 0px 4px 4px #00000040;
+    }
+
+    .game-over__title-white {
+        display: none;
+    }
+
+    .game-over__result p {
+        color: #fff;
+        font-size: 40px;
+        font-weight: 500;
+    }
+
+    .game-over__score {
+        background: #fff;
+        border-radius: 8px;
+        padding: 16px;
+    }
+
+    .game-over__score {
+        display: flex;
+        gap: 40px;
+        padding: 16px;
+        background: #fff;
+        border-radius: 8px;
+
+        span {
+            font-size: 38px;
+        }
+    }
+
+    .game-over__score-player {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        img {
+            width: 24px;
+            height: 30px;
+        }
+    }
+}
+
+.winner.theme--projects {
+    .winner__content {
+        gap: 12px;
+        transform: none;
+    }
+
+    p {
+        color: #fff;
+        font-size: 40px;
+    }
+
+    h1 {
+        color: #fff;
+        font-size: 80px;
+        font-weight: 800;
+    }
+
+    .winner__icon {
+        width: 200px;
+        height: 250px;
+        margin: 16px 0;
+        background: transparent;
+        gap: 10px;
+    }
+
+    button {
+        width: 96px;
+        height: 48px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #BFE5F2;
+        color: #1e7594;
+        font-family: "Figtree", sans-serif;
+        font-size: 16px;
+        gap: 10px;
+        margin-top: 54px;
+    }
+
+    &.winner--draw {
+        .winner__title-shadow {
+            display: none;
+        }
+
+        h1:not(.winner__title-shadow) {
+            color: #FD5B4F;
+            font-size: 128px;
+            line-height: 1;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: 0 4px 4px #00000040;
+        }
+
+        .winner__content {
+            gap: 12px;
+        }
+
+        .winner__icon {
+            width: 339px;
+            height: 272px;
+            margin: 8px 0;
+            filter: drop-shadow(3px 0 #fff)
+                    drop-shadow(-3px 0 #fff)
+                    drop-shadow(0 3px #fff)
+                    drop-shadow(0 -3px #fff);
+        }
+    }
+}

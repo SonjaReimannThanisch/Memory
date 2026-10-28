@@ -99,18 +99,25 @@ function renderBoardSettings() {
     `;
 }
 
-export function renderGame() {
+export function renderGame(theme: string) {
+    let blueIcon = theme === "projects"
+        ? "/memory/icons_bright/chess_pawn_blue_s.svg"
+        : "/memory/icons/label.svg";
+
+    let orangeIcon = theme === "projects"
+        ? "/memory/icons_bright/chess_pawn_orange_s.svg"
+        : "/memory/icons/labelOrange.svg";
     return `
         <section class="game">
             <header class="game-header">
                 <div class="game-header__score">
                     <div class="game-header__score-player">
-                        <img src="/memory/icons/label.svg" alt="label-blue">
+                        <img src="${blueIcon}" alt="Blue">
                         <span>Blue</span>
                         <span id="blue-score">0</span>
                     </div>
                     <div class="game-header__score-player two">
-                        <img src="/memory/icons/labelOrange.svg" alt="label-orange">
+                        <img src="${orangeIcon}" alt="Orange">
                         <span>Orange</span>
                         <span id="orange-score">0</span>
                     </div>
@@ -120,7 +127,9 @@ export function renderGame() {
                     <span>
                         Current Player:
                     </span>
-                    <img src="/memory/icons/label.svg" alt="label-blue">
+                    <div class="game-header__player-label">
+                        <img src="${blueIcon}" alt="Current player">
+                    </div>
                 </div>
 
                 <button class="game-header__exit">
@@ -143,5 +152,56 @@ export function renderExitPopup() {
                 <button id="confirm-exit">Exit game</button>
             </div>
         </div>
+    `;
+}
+
+export function renderGameOver(blue: number, orange: number, theme = "code") {
+    let blueIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_blue_s.svg": "/memory/icons/label.svg";
+
+    let orangeIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_orange_s.svg": "/memory/icons/labelOrange.svg";
+    return `
+        <section class="game-over ${theme === "projects" ? "theme--projects" : ""}">
+            <div class="game-over__heading">
+                <h1 class="game-over__title-white" aria-hidden="true">Game over</h1>
+                <h1 class="game-over__title">Game over</h1>
+            </div>
+            <div class="game-over__result">
+                <p>Final score</p>
+                <div class="game-over__score">
+                    <div class="game-over__score-player">
+                        <img src="${blueIcon}" alt="Blue">
+                        <span>${theme === "projects" ? blue : `Blue ${blue}`}</span>
+                    </div>
+                    <div class="game-over__score-player two">
+                        <img src="${orangeIcon}" alt="Orange">
+                        <span>${theme === "projects" ? orange : `Orange ${orange}`}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    `;
+}
+
+export function renderWinner(blue: number, orange: number, theme = "code") {
+    let winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
+    let icon = winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg";
+    if (theme === "projects") {icon = winner === "draw" ? "icon_red.svg" : winner === "blue" ? "chess_pawn_blue.svg" : "chess_pawn_orange.svg";}
+    let iconPath = theme === "projects" ? "icons_bright" : "icons";
+
+    return `
+        <section class="winner winner--${winner} ${theme === "projects" ? "theme--projects" : ""}">
+            ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
+            <div class="winner__content">
+                <p>${winner === "draw" ? "It's a" : "The winner is"}</p>
+                <div class="winner__heading">
+                <h1 class="winner__title-shadow" aria-hidden="true">
+                        ${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}
+                    </h1>
+                    <h1>${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}</h1>
+                </div>
+                <img class="winner__icon" src="/memory/${iconPath}/${icon}" alt="">
+                <button id="back-to-start">${theme === "projects" ? "Home" : "Back to start"}</button>
+            </div>
+        </section>
     `;
 }
