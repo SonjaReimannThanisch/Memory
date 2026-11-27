@@ -13,9 +13,9 @@ let currentTheme = "code";
 
 
 function init() {
-    // showStartScreen();
+    showStartScreen();
     // showGameOverPreview();
-    showWinnerPreview();
+    // showWinnerPreview();
 }
 
 function showGameOverPreview() {
@@ -59,6 +59,9 @@ function showSettings() {
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
+    document.querySelectorAll('input[name="theme"]').forEach(input => {
+        input.addEventListener("change", updateThemePreview);
+    });
     let startButtonRef = document.getElementById("start-game-button");
     startButtonRef?.addEventListener("click", () => {
         showGame(getBoardSize(), getPlayer(), getTheme());
@@ -147,6 +150,14 @@ function bindExitPopupButtons() {
 
 function closeExitPopup() {
     document.querySelector(".exit-overlay")?.remove();
+}
+
+function updateThemePreview() {
+    let preview = document.getElementById("theme-preview") as HTMLImageElement;
+    if (!preview) return;
+    preview.src = getTheme() === "projects"
+        ? "/memory/icons/Theme Visual.svg"
+        : "/memory/icons/Frame 629.svg";
 }
 
 init();
