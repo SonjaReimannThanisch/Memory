@@ -1,7 +1,6 @@
 @use "./base/base";
 @use "./components/card";
 @use "./layout/game-board";
-@use "./layout/responsive.scss";
 @use "./components/game-header";
 @use "./components/start-screen";
 @use "./components/settings-screen";
@@ -10,5 +9,6 @@
 @use "./components/winner-screen";
 @use "./components/theme-projects";
 @use "./components/theme-projects-results";
+@use "./layout/responsive";
 
 
