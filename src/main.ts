@@ -18,16 +18,16 @@ function init() {
     showWinnerPreview();
 }
 
-// function showGameOverPreview() {
-//     const appRef = document.getElementById("app");
-//     if (!appRef) return;
-//     appRef.innerHTML = renderGameOver(10, 16, "projects");
-// }
+function showGameOverPreview() {
+    const appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderGameOver(2, 4, "projects");
+}
 
 function showWinnerPreview() {
     let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderWinner(4, 6, "projects");
+    appRef.innerHTML = renderWinner(2, 4, "projects");
     bindBackToStart();
 }
 
