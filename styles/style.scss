@@ -7,8 +7,8 @@
 @use "./components/exit-popup";
 @use "./components/game-over";
 @use "./components/winner-screen";
-@use "./components/theme-projects";
-@use "./components/theme-projects-results";
+@use "./themes/theme-projects-results.scss";
+@use "./themes/_theme-projects";
 @use "./layout/responsive";
 @use "./layout/responsive-game";
 @use "./layout/responsive-results";
