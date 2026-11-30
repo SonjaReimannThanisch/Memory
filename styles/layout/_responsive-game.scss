@@ -55,6 +55,42 @@
             padding: 8px;
         }
     }
+
+    .game--projects {
+        .game-header {
+            height: auto;
+            padding: 8px;
+        }
+
+        .game-header__score {
+            height: auto;
+            padding: 8px;
+            gap: 12px;
+        }
+
+        .game-header__score-player,
+        .game-header__current-player,
+        .game-header__exit {
+            font-size: clamp(12px, 2vw, 20px);
+            gap: 4px;
+
+            img {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        .game-header__player-label {
+            width: 24px;
+            height: 24px;
+        }
+
+        .game-header__exit {
+            min-width: 0;
+            height: auto;
+            padding: 8px;
+        }
+    }
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
