@@ -104,6 +104,25 @@
         max-width: calc(var(--columns) * 136px - 16px);
         margin: 24px auto 0;
     }
+
+    .exit-popup,
+    .game--projects .exit-popup {
+        width: 90%;
+        max-width: 460px;
+        padding: 24px;
+        box-sizing: border-box;
+
+        h3 {
+            font-size: clamp(20px, 4vw, 26px);
+            margin-bottom: 24px;
+        }
+
+        #back-to-game,
+        #confirm-exit {
+            font-size: 14px;
+            padding: 12px 16px;
+        }
+    }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
@@ -116,6 +135,16 @@
         max-width: 65dvh;
         gap: 4px;
         margin-top: 12px;
+    }
+
+    .exit-popup,
+    .game--projects .exit-popup {
+        padding: 20px;
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
     }
 }
 
