@@ -1,0 +1,147 @@
+@media (max-width: 1440px) {
+    .start-screen {
+        main {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+        }
+
+        &__headline {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(36px, 9vw, 140px);
+            white-space: normal;
+        }
+
+        p {
+            font-size: clamp(20px, 3vw, 48px);
+        }
+
+        &__button {
+            position: relative;
+            top: auto;
+            left: auto;
+        }
+
+        &__image {
+            position: absolute;
+            top: auto;
+            bottom: 0;
+            left: -18px;
+            width: 40%;
+
+            img {
+                width: 100%;
+            }
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 768px) {
+    .settings {
+        width: 100%;
+        min-height: 100dvh;
+        padding: 24px;
+        box-sizing: border-box;
+
+        h2 {
+            font-size: 36px;
+        }
+
+        &__headline {
+            margin-bottom: 24px;
+        }
+
+        &__content {
+            width: 100%;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        &__options {
+            gap: 24px;
+        }
+
+        &__preview-area {
+            width: 100%;
+            align-items: center;
+            gap: 16px;
+        }
+
+        &__preview {
+            width: 100%;
+            justify-content: center;
+            align-self: center;
+
+            img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+            }
+        }
+
+        &__preview-bar {
+            width: 100%;
+            height: auto;
+            box-sizing: border-box;
+            justify-content: center;
+            align-self: center;
+
+            > span {
+                display: none;
+            }
+        }
+
+        label:has(input[name="theme"]:checked) {
+            &::before,
+            &::after {
+                display: none;
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .start-screen__button {
+        gap: 20px;
+        padding: 16px;
+
+        span {
+            font-size: 24px;
+        }
+    }
+
+    .settings {
+        padding: 24px 16px;
+
+        h3 {
+            font-size: 20px;
+        }
+
+        label {
+            font-size: 16px;
+        }
+
+        label::before,
+        label::after {
+            display: none;
+        }
+    }
+}
+
+
+
+@media (max-width: 360px) {
+}

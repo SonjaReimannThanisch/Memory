@@ -37,7 +37,7 @@ export function renderSettings() {
 
                 <div class="settings__preview-area">
                     <div class="settings__preview">
-                        <img src="/memory/icons/Frame 629.svg" alt="preview">
+                        <img id="theme-preview" src="/memory/icons/Frame 629.svg" alt="preview">
                     </div>
 
                     <div class="settings__preview-bar">
@@ -65,9 +65,9 @@ function renderThemeSettings() {
                 Game themes
             </h3>
             <label><input type="radio" name="theme" value="code" checked> Code vibes theme</label>
-            <label><input type="radio" name="theme" value="gaming"> Gaming theme</label>
+            <!-- <label><input type="radio" name="theme" value="gaming"> Gaming theme</label> -->
             <label><input type="radio" name="theme" value="projects"> DA Projects theme</label>
-            <label><input type="radio" name="theme" value="food"> Foods theme</label>
+            <!-- <label><input type="radio" name="theme" value="food"> Foods theme</label> -->
         </div>
     `;
 }

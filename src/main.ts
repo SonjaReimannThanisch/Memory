@@ -13,21 +13,21 @@ let currentTheme = "code";
 
 
 function init() {
-    // showStartScreen();
+    showStartScreen();
     // showGameOverPreview();
-    showWinnerPreview();
+    // showWinnerPreview();
 }
 
-// function showGameOverPreview() {
-//     const appRef = document.getElementById("app");
-//     if (!appRef) return;
-//     appRef.innerHTML = renderGameOver(10, 16, "projects");
-// }
+function showGameOverPreview() {
+    const appRef = document.getElementById("app");
+    if (!appRef) return;
+    appRef.innerHTML = renderGameOver(2, 4, "projects");
+}
 
 function showWinnerPreview() {
     let appRef = document.getElementById("app");
     if (!appRef) return;
-    appRef.innerHTML = renderWinner(6, 4, "projects");
+    appRef.innerHTML = renderWinner(2, 4, "projects");
     bindBackToStart();
 }
 
@@ -59,6 +59,9 @@ function showSettings() {
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
+    document.querySelectorAll('input[name="theme"]').forEach(input => {
+        input.addEventListener("change", updateThemePreview);
+    });
     let startButtonRef = document.getElementById("start-game-button");
     startButtonRef?.addEventListener("click", () => {
         showGame(getBoardSize(), getPlayer(), getTheme());
@@ -147,6 +150,14 @@ function bindExitPopupButtons() {
 
 function closeExitPopup() {
     document.querySelector(".exit-overlay")?.remove();
+}
+
+function updateThemePreview() {
+    let preview = document.getElementById("theme-preview") as HTMLImageElement;
+    if (!preview) return;
+    preview.src = getTheme() === "projects"
+        ? "/memory/icons_bright/Theme Visual.svg"
+        : "/memory/icons/Frame 629.svg";
 }
 
 init();

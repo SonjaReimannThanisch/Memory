@@ -63,6 +63,11 @@
 }
 
 .winner.theme--projects {
+
+    .winner__confetti {
+        display: none;
+    }
+
     .winner__content {
         gap: 12px;
         transform: none;
