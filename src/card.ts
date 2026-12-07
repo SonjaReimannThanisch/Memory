@@ -1,4 +1,4 @@
-const cardValues = [
+const  CARD_VALUES = [
     "icons/Angular Icon 1.svg",
     "icons/Bootstrap 1.svg",
     "icons/CSS Logo 1.svg",
@@ -19,7 +19,7 @@ const cardValues = [
     "icons/Javascript Logo 1.svg",
 ];
 
-const projectValues = [
+const PROJECT_VALUES = [
     "icons_bright/00_How to order icons_bowl.svg",
     "icons_bright/00_How to order icons_eggs.svg",
     "icons_bright/00_How to order icons_steam.svg",
@@ -58,7 +58,7 @@ export function createCards(fieldRef: HTMLElement, amount: number, theme: string
  * @param value - Image path of the card.
  * @returns The generated card HTML.
  */
-export function createCard(value: string) {
+export function createCard(value: string): string {
     return `
         <button class="card" data-value="${value}">
             <div class="card__inner">
@@ -91,7 +91,7 @@ function createCardPairs(amount: number, theme: string): string[] {
  * @returns An array of theme-specific image paths.
  */
 function getCardValues(theme: string): string[] {
-    return theme === "projects" ? projectValues : cardValues;
+    return theme === "projects" ? PROJECT_VALUES : CARD_VALUES;
 }
 
 /**
@@ -99,7 +99,7 @@ function getCardValues(theme: string): string[] {
  * @param array - Array to shuffle.
  * @returns The shuffled array.
  */
-function shuffleArray(array: string[]) {
+function shuffleArray(array: string[]): string[] {
     for (let i = array.length - 1; i > 0; i--) {
         const randomIndex = Math.floor(Math.random() * (i + 1));
         [array[i], array[randomIndex]] = [array[randomIndex], array[i]];
