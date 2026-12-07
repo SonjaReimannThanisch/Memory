@@ -1,3 +1,7 @@
+/**
+ * Generates the HTML structure of the start screen.
+ * @returns The start screen HTML.
+ */
 export function renderStartScreen() {
     return `
         <section class="start-screen">
@@ -19,6 +23,10 @@ export function renderStartScreen() {
     `;
 }
 
+/**
+ * Generates the settings screen with its options and theme preview.
+ * @returns The settings screen HTML.
+ */
 export function renderSettings() {
     return `
         <section class="settings">
@@ -34,12 +42,10 @@ export function renderSettings() {
                     ${renderPlayerSettings()}
                     ${renderBoardSettings()}
                 </div>
-
                 <div class="settings__preview-area">
                     <div class="settings__preview">
                         <img id="theme-preview" src="/memory/icons/Frame 629.svg" alt="preview">
                     </div>
-
                     <div class="settings__preview-bar">
                         <span>Game theme</span>
                         <span class="settings__divider"></span>
@@ -57,6 +63,10 @@ export function renderSettings() {
     `;
 }
 
+/**
+ * Generates the available game theme options.
+ * @returns The theme selection HTML.
+ */
 function renderThemeSettings() {
     return `
         <div class="settings__group">
@@ -72,6 +82,10 @@ function renderThemeSettings() {
     `;
 }
 
+/**
+ * Generates the starting player selection options.
+ * @returns The player selection HTML.
+ */
 function renderPlayerSettings() {
     return `
         <div class="settings__group">
@@ -85,6 +99,10 @@ function renderPlayerSettings() {
     `;
 }
 
+/**
+ * Generates the available board size options.
+ * @returns The board size selection HTML.
+ */
 function renderBoardSettings() {
     return `
         <div class="settings__group">
@@ -99,6 +117,11 @@ function renderBoardSettings() {
     `;
 }
 
+/**
+ * Generates the game board and theme-specific game header.
+ * @param theme - Selected game theme.
+ * @returns The game screen HTML.
+ */
 export function renderGame(theme: string) {
     let blueIcon = theme === "projects"
         ? "/memory/icons_bright/chess_pawn_blue_s.svg"
@@ -122,7 +145,6 @@ export function renderGame(theme: string) {
                         <span id="orange-score">0</span>
                     </div>
                 </div>
-
                 <div class="game-header__current-player">
                     <span>
                         Current Player:
@@ -131,7 +153,6 @@ export function renderGame(theme: string) {
                         <img src="${blueIcon}" alt="Current player">
                     </div>
                 </div>
-
                 <button class="game-header__exit">
                     <img src="/memory/icons/move_item.svg" alt="Exit">
                     <span>Exit game</span>
@@ -143,6 +164,10 @@ export function renderGame(theme: string) {
     `;
 }
 
+/**
+ * Generates the exit confirmation popup.
+ * @returns The exit popup HTML.
+ */
 export function renderExitPopup() {
     return `
         <div class="exit-overlay">
@@ -155,9 +180,15 @@ export function renderExitPopup() {
     `;
 }
 
+/**
+ * Generates the game over screen with the final scores.
+ * @param blue - Final score of the blue player.
+ * @param orange - Final score of the orange player.
+ * @param theme - Selected game theme.
+ * @returns The game over screen HTML.
+ */
 export function renderGameOver(blue: number, orange: number, theme = "code") {
     let blueIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_blue_s.svg": "/memory/icons/label.svg";
-
     let orangeIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_orange_s.svg": "/memory/icons/labelOrange.svg";
     return `
         <section class="game-over ${theme === "projects" ? "theme--projects" : ""}">
@@ -182,12 +213,18 @@ export function renderGameOver(blue: number, orange: number, theme = "code") {
     `;
 }
 
+/**
+ * Determines the winner and generates the final result screen.
+ * @param blue - Final score of the blue player.
+ * @param orange - Final score of the orange player.
+ * @param theme - Selected game theme.
+ * @returns The winner or draw screen HTML.
+ */
 export function renderWinner(blue: number, orange: number, theme = "code") {
     let winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
     let icon = winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg";
     if (theme === "projects") {icon = winner === "draw" ? "icon_red.svg" : winner === "blue" ? "chess_pawn_blue.svg" : "chess_pawn_orange.svg";}
     let iconPath = theme === "projects" ? "icons_bright" : "icons";
-
     return `
         <section class="winner winner--${winner} ${theme === "projects" ? "theme--projects" : ""}">
             ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
