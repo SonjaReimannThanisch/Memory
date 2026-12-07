@@ -1,0 +1,57 @@
+@media (min-width: 1440px) {
+  #app {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  body:has(.start-screen),
+  body:has(.winner:not(.winner--projects)) {
+    background-color: #2b2d2c;
+  }
+
+  body:has(.settings) {
+    background-color: #fff;
+  }
+
+  .settings {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .start-screen {
+    overflow: visible;
+
+    &__headline {
+      top: calc(50% - 197px);
+    }
+
+    &__button {
+      top: calc(50% + 117px);
+    }
+
+    &__image {
+      top: calc(50vh + 10px);
+      left: 0;
+      overflow: visible;
+    }
+  }
+
+  .start-screen__image {
+    left: 0;
+  }
+
+  .winner__confetti {
+    content: url("/memory/icons/Confetti_long.svg");
+    width: 100%;
+    max-width: none;
+    max-height: 360px;
+    object-fit: contain;
+  }
+
+  #app:has(.winner),
+  #app:has(.game-over) {
+    max-width: none;
+  }
+}
