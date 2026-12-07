@@ -5,7 +5,7 @@ import { getPlayerIcon } from "./utils";
  * @returns The start screen HTML.
  */
 export function renderStartScreen(): string {
-    return `
+  return `
         <section class="start-screen">
             <main>
                 <div class="start-screen__headline">
@@ -30,7 +30,7 @@ export function renderStartScreen(): string {
  * @returns The settings screen HTML.
  */
 export function renderSettings(): string {
-    return `
+  return `
         <section class="settings">
             <div class="settings__headline">
                 <h2>Settings</h2>
@@ -70,7 +70,7 @@ export function renderSettings(): string {
  * @returns The theme selection HTML.
  */
 function renderThemeSettings(): string {
-    return `
+  return `
         <div class="settings__group">
             <h3>
                 <img src="/memory/icons/palette.svg" alt="palette">
@@ -89,7 +89,7 @@ function renderThemeSettings(): string {
  * @returns The player selection HTML.
  */
 function renderPlayerSettings(): string {
-    return `
+  return `
         <div class="settings__group">
             <h3>
                 <img src="/memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
@@ -106,7 +106,7 @@ function renderPlayerSettings(): string {
  * @returns The board size selection HTML.
  */
 function renderBoardSettings(): string {
-    return `
+  return `
         <div class="settings__group">
             <h3>
                 <img src="/memory/icons/style.svg" alt="grid">
@@ -125,10 +125,10 @@ function renderBoardSettings(): string {
  * @returns The game screen HTML.
  */
 export function renderGame(theme: string): string {
-    const blueIcon = getPlayerIcon("blue", theme);
-    const orangeIcon = getPlayerIcon("orange", theme);
+  const blueIcon = getPlayerIcon("blue", theme);
+  const orangeIcon = getPlayerIcon("orange", theme);
 
-    return `
+  return `
         <section class="game">
             <header class="game-header">
                 <div class="game-header__score">
@@ -167,7 +167,7 @@ export function renderGame(theme: string): string {
  * @returns The exit popup HTML.
  */
 export function renderExitPopup(): string {
-    return `
+  return `
         <div class="exit-overlay">
             <div class="exit-popup">
                 <h3>Are you sure you want to quit the game?</h3>
@@ -186,10 +186,10 @@ export function renderExitPopup(): string {
  * @returns The game over screen HTML.
  */
 export function renderGameOver(blue: number, orange: number, theme = "code"): string {
-    const blueIcon = getPlayerIcon("blue", theme);
-    const orangeIcon = getPlayerIcon("orange", theme);
+  const blueIcon = getPlayerIcon("blue", theme);
+  const orangeIcon = getPlayerIcon("orange", theme);
 
-    return `
+  return `
         <section class="game-over ${theme === "projects" ? "theme--projects" : ""}">
             <div class="game-over__heading">
                 <h1 class="game-over__title-white" aria-hidden="true">Game over</h1>
@@ -220,13 +220,13 @@ export function renderGameOver(blue: number, orange: number, theme = "code"): st
  * @returns The winner or draw screen HTML.
  */
 export function renderWinner(blue: number, orange: number, theme = "code"): string {
-    const winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
-    let icon = winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg";
+  const winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
+  let icon = winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg";
 
-    if (theme === "projects") {icon = winner === "draw" ? "icon_red.svg" : winner === "blue" ? "chess_pawn_blue.svg" : "chess_pawn_orange.svg";}
-    const iconPath = theme === "projects" ? "icons_bright" : "icons";
+  if (theme === "projects") { icon = winner === "draw" ? "icon_red.svg" : winner === "blue" ? "chess_pawn_blue.svg" : "chess_pawn_orange.svg"; }
+  const iconPath = theme === "projects" ? "icons_bright" : "icons";
 
-    return `
+  return `
         <section class="winner winner--${winner} ${theme === "projects" ? "theme--projects" : ""}">
             ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
             <div class="winner__content">

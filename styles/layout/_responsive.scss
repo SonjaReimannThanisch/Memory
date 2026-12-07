@@ -1,271 +1,270 @@
 @media (max-width: 1440px) {
-    .start-screen {
-        main {
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 48px;
-        }
-
-        &__headline {
-            position: relative;
-            top: auto;
-            left: auto;
-            width: 100%;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: clamp(36px, 9vw, 140px);
-            white-space: normal;
-        }
-
-        p {
-            font-size: clamp(20px, 3vw, 48px);
-        }
-
-        &__button {
-            position: relative;
-            top: auto;
-            left: auto;
-        }
-
-        &__image {
-            position: absolute;
-            top: auto;
-            bottom: 0;
-            left: -18px;
-            width: 40%;
-
-            img {
-                width: 100%;
-            }
-        }
+  .start-screen {
+    main {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
     }
+
+    &__headline {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(36px, 9vw, 140px);
+      white-space: normal;
+    }
+
+    p {
+      font-size: clamp(20px, 3vw, 48px);
+    }
+
+    &__button {
+      position: relative;
+      top: auto;
+      left: auto;
+    }
+
+    &__image {
+      position: absolute;
+      top: auto;
+      bottom: 0;
+      left: -18px;
+      width: 40%;
+
+      img {
+        width: 100%;
+      }
+    }
+  }
 }
 
-@media (max-width: 1024px) {
-}
+@media (max-width: 1024px) {}
 
 @media (max-width: 1440px) {
-    .settings {
-        width: 100%;
-        padding: 48px 40px;
-        box-sizing: border-box;
+  .settings {
+    width: 100%;
+    padding: 48px 40px;
+    box-sizing: border-box;
 
-        &__content {
-            width: 100%;
-            gap: 32px;
-        }
-
-        &__preview-area {
-            min-width: 0;
-            width: 50%;
-        }
-
-        &__preview {
-            width: 100%;
-            justify-content: center;
-
-            img {
-                max-width: 100%;
-                height: auto;
-            }
-        }
-
-        &__preview-bar {
-            width: 100%;
-            height: auto;
-            box-sizing: border-box;
-            justify-content: center;
-
-            > span {
-                display: none;
-            }
-        }
+    &__content {
+      width: 100%;
+      gap: 32px;
     }
+
+    &__preview-area {
+      min-width: 0;
+      width: 50%;
+    }
+
+    &__preview {
+      width: 100%;
+      justify-content: center;
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    &__preview-bar {
+      width: 100%;
+      height: auto;
+      box-sizing: border-box;
+      justify-content: center;
+
+      >span {
+        display: none;
+      }
+    }
+  }
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
-    .settings {
-        width: 100%;
-        min-height: 100dvh;
-        padding: 24px;
-        box-sizing: border-box;
+  .settings {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 24px;
+    box-sizing: border-box;
 
-        h2 {
-            font-size: 36px;
-        }
-
-        &__headline {
-            margin-bottom: 24px;
-        }
-
-        &__content {
-            width: 100%;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        &__options {
-            gap: 24px;
-        }
-
-        &__preview-area {
-            width: 100%;
-            align-items: center;
-            gap: 16px;
-        }
-
-        &__preview {
-            width: 100%;
-            justify-content: center;
-            align-self: center;
-
-            img {
-                width: 100%;
-                max-width: 300px;
-                height: auto;
-            }
-        }
-
-        &__preview-bar {
-            width: 100%;
-            height: auto;
-            box-sizing: border-box;
-            justify-content: center;
-            align-self: center;
-
-            > span {
-                display: none;
-            }
-        }
-
-        label:has(input[name="theme"]:checked) {
-            &::before,
-            &::after {
-                display: none;
-            }
-        }
+    h2 {
+      font-size: 36px;
     }
+
+    &__headline {
+      margin-bottom: 24px;
+    }
+
+    &__content {
+      width: 100%;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &__options {
+      gap: 24px;
+    }
+
+    &__preview-area {
+      width: 100%;
+      align-items: center;
+      gap: 16px;
+    }
+
+    &__preview {
+      width: 100%;
+      justify-content: center;
+      align-self: center;
+
+      img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+      }
+    }
+
+    &__preview-bar {
+      width: 100%;
+      height: auto;
+      box-sizing: border-box;
+      justify-content: center;
+      align-self: center;
+
+      >span {
+        display: none;
+      }
+    }
+
+    label:has(input[name="theme"]:checked) {
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
-    .settings {
-        padding: 16px 24px;
-        min-height: 100dvh;
-        height: auto;
+  .settings {
+    padding: 16px 24px;
+    min-height: 100dvh;
+    height: auto;
 
-        h2 {
-            font-size: 28px;
-        }
-
-        h3 {
-            font-size: 18px;
-        }
-
-        label {
-            font-size: 14px;
-        }
-
-        &__headline {
-            margin-bottom: 12px;
-        }
-
-        &__content {
-            gap: 24px;
-        }
-
-        &__options {
-            gap: 12px;
-        }
-
-        &__group {
-            gap: 4px;
-        }
-
-        &__preview-area {
-            gap: 8px;
-        }
-
-        &__preview img {
-            width: 220px;
-            height: auto;
-        }
-
-        &__preview-bar {
-            padding: 8px;
-        }
+    h2 {
+      font-size: 28px;
     }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    label {
+      font-size: 14px;
+    }
+
+    &__headline {
+      margin-bottom: 12px;
+    }
+
+    &__content {
+      gap: 24px;
+    }
+
+    &__options {
+      gap: 12px;
+    }
+
+    &__group {
+      gap: 4px;
+    }
+
+    &__preview-area {
+      gap: 8px;
+    }
+
+    &__preview img {
+      width: 220px;
+      height: auto;
+    }
+
+    &__preview-bar {
+      padding: 8px;
+    }
+  }
 }
 
 @media (max-width: 480px) and (orientation: portrait) {
-    .settings {
-        padding: 16px 20px;
+  .settings {
+    padding: 16px 20px;
 
-        h2 {
-            font-size: 28px;
-        }
-
-        h3 {
-            font-size: 18px;
-
-            img {
-                width: 24px;
-                height: 24px;
-            }
-        }
-
-        label {
-            font-size: 16px;
-        }
-
-        &__headline {
-            margin-bottom: 20px;
-        }
-
-        &__content {
-            gap: 16px;
-        }
-
-        &__options {
-            gap: 16px;
-        }
-
-        &__group {
-            gap: 6px;
-        }
-
-        &__preview-area {
-            gap: 12px;
-        }
-
-        &__preview img {
-            width: 180px;
-            max-width: 100%;
-            height: auto;
-        }
-
-        &__preview-bar {
-            padding: 8px;
-
-            button {
-                height: 40px;
-            }
-        }
+    h2 {
+      font-size: 28px;
     }
 
-    .start-screen__button {
-        gap: 20px;
-        padding: 16px;
+    h3 {
+      font-size: 18px;
 
-        span {
-            font-size: 24px;
-        }
+      img {
+        width: 24px;
+        height: 24px;
+      }
     }
+
+    label {
+      font-size: 16px;
+    }
+
+    &__headline {
+      margin-bottom: 20px;
+    }
+
+    &__content {
+      gap: 16px;
+    }
+
+    &__options {
+      gap: 16px;
+    }
+
+    &__group {
+      gap: 6px;
+    }
+
+    &__preview-area {
+      gap: 12px;
+    }
+
+    &__preview img {
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    &__preview-bar {
+      padding: 8px;
+
+      button {
+        height: 40px;
+      }
+    }
+  }
+
+  .start-screen__button {
+    gap: 20px;
+    padding: 16px;
+
+    span {
+      font-size: 24px;
+    }
+  }
 }
 
-@media (max-width: 360px) {
-}
+@media (max-width: 360px) {}

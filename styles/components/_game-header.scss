@@ -1,81 +1,81 @@
 .game-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+
+  &__score {
     display: flex;
-    width: 100%;
+    width: 292px;
+    background-color: #86e9d633;
     align-items: center;
-    justify-content: space-between;
-    margin: 0 auto;
+    gap: 20px;
+    padding: 20px 0 20px 17px;
+  }
 
-    &__score {
-        display: flex;
-        width: 292px;
-        background-color: #86e9d633;
-        align-items: center;
-        gap: 20px;
-        padding: 20px 0 20px 17px;
+  &__score-player {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Red Rose", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #2BB1FF;
+
+    img {
+      width: 24px;
+      height: 20px;
+    }
+  }
+
+  &__score-player.two {
+    color: #F58E39;
+
+  }
+
+  &__current-player {
+    font-family: "Red Rose", sans-serif;
+    font-weight: 200;
+    font-size: 26px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    img {
+      width: 29px;
+      height: 24px;
+    }
+  }
+
+  &__exit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    font-family: "Red Rose", sans-serif;
+    font-size: 24px;
+    color: #FFFFFF;
+    border: 1px solid #65afa0;
+    background-color: #86e9d633;
+    cursor: pointer;
+    gap: 10px;
+    padding: 16px 24px;
+    white-space: nowrap;
+
+    span {
+      padding-bottom: 2px;
     }
 
-    &__score-player {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-family: "Red Rose", sans-serif;
-        font-weight: 700;
-        font-size: 24px;
-        line-height: 100%;
-        letter-spacing: 0;
-        color: #2BB1FF;
 
-        img {
-            width: 24px;
-            height: 20px;
-        }
+    img {
+      width: 25.75px;
+      height: 22.5px;
+      top: 19.75px;
+      left: 27.75px;
     }
-
-    &__score-player.two {
-        color: #F58E39;
-
-    }
-
-    &__current-player {
-        font-family: "Red Rose", sans-serif;
-        font-weight: 200;
-        font-size: 26px;
-        color: #FFFFFF;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        img {
-            width: 29px;
-            height: 24px;
-        }
-    }
-
-    &__exit {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 52px;
-        font-family: "Red Rose", sans-serif;
-        font-size: 24px;
-        color: #FFFFFF;
-        border: 1px solid #65afa0;
-        background-color: #86e9d633;
-        cursor: pointer;
-        gap: 10px;
-        padding: 16px 24px;
-        white-space: nowrap;
-
-        span {
-            padding-bottom: 2px;
-        }
-
-
-        img {
-            width: 25.75px;
-            height: 22.5px;
-            top: 19.75px;
-            left: 27.75px;
-        }
-    }
+  }
 }

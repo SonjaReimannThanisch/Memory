@@ -20,15 +20,15 @@ let resetTimer: ReturnType<typeof setTimeout>;
  * @param theme - Selected game theme.
  */
 export function bindCardFlip(
-    fieldRef: HTMLElement,
-    player: string,
-    onFinish: (blue: number, orange: number) => void,
-    theme: string
+  fieldRef: HTMLElement,
+  player: string,
+  onFinish: (blue: number, orange: number) => void,
+  theme: string
 ): void {
-    currentTheme = theme;
-    resetGame(fieldRef, player);
-    onGameOver = onFinish;
-    fieldRef.addEventListener("click", handleCardClick);
+  currentTheme = theme;
+  resetGame(fieldRef, player);
+  onGameOver = onFinish;
+  fieldRef.addEventListener("click", handleCardClick);
 }
 
 /**
@@ -37,12 +37,12 @@ export function bindCardFlip(
  * @param player - Starting player.
  */
 function resetGame(fieldRef: HTMLElement, player: string): void {
-    currentPlayer = player;
-    blueScore = 0;
-    orangeScore = 0;
-    matchedPairs = 0;
-    totalPairs = fieldRef.querySelectorAll(".card").length / 2;
-    resetSelection();
+  currentPlayer = player;
+  blueScore = 0;
+  orangeScore = 0;
+  matchedPairs = 0;
+  totalPairs = fieldRef.querySelectorAll(".card").length / 2;
+  resetSelection();
 }
 
 /**
@@ -50,9 +50,9 @@ function resetGame(fieldRef: HTMLElement, player: string): void {
  * @param event - Mouse click events.
  */
 function handleCardClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    const card = target.closest(".card") as HTMLElement | null;
-    if (card) selectCard(card);
+  const target = event.target as HTMLElement;
+  const card = target.closest(".card") as HTMLElement | null;
+  if (card) selectCard(card);
 }
 
 /**
@@ -60,83 +60,83 @@ function handleCardClick(event: MouseEvent): void {
  * @param card - Selected card element.
  */
 function selectCard(card: HTMLElement): void {
-    if (secondCard || card.classList.contains("is-flipped")) return;
-    if (!firstCard) {
-        firstCard = card;
-        card.classList.add("is-flipped");
-        return;
-    }
-    secondCard = card;
+  if (secondCard || card.classList.contains("is-flipped")) return;
+  if (!firstCard) {
+    firstCard = card;
     card.classList.add("is-flipped");
-    checkCards();
+    return;
+  }
+  secondCard = card;
+  card.classList.add("is-flipped");
+  checkCards();
 }
 
 /**
  * Checks whether the selected cards match and updates the game state.
  */
 function checkCards(): void {
-    if (!firstCard || !secondCard) return;
-    if (firstCard.dataset.value === secondCard.dataset.value) {
-        addPoint();
-        matchedPairs++;
-        resetSelection();
-        if (matchedPairs === totalPairs) endGame();
-        return;
-    }
-    resetTimer = setTimeout(resetCards, CARD_RESET_DELAY);
+  if (!firstCard || !secondCard) return;
+  if (firstCard.dataset.value === secondCard.dataset.value) {
+    addPoint();
+    matchedPairs++;
+    resetSelection();
+    if (matchedPairs === totalPairs) endGame();
+    return;
+  }
+  resetTimer = setTimeout(resetCards, CARD_RESET_DELAY);
 }
 
 /**
  * Invokes the game over callback with the final scores.
  */
-function endGame(): void{
-    onGameOver(blueScore, orangeScore);
+function endGame(): void {
+  onGameOver(blueScore, orangeScore);
 }
 
 /**
  * Increases the current player's score and updates the score display.
  */
 function addPoint(): void {
-    currentPlayer === "blue" ? blueScore++ : orangeScore++;
-    const scoreRef = document.getElementById(`${currentPlayer}-score`);
-    if (scoreRef) {
-        scoreRef.textContent = String(currentPlayer === "blue" ? blueScore : orangeScore);
-    }
+  currentPlayer === "blue" ? blueScore++ : orangeScore++;
+  const scoreRef = document.getElementById(`${currentPlayer}-score`);
+  if (scoreRef) {
+    scoreRef.textContent = String(currentPlayer === "blue" ? blueScore : orangeScore);
+  }
 }
 
 /**
  * Flips unmatched cards back, resets the selection and switches players.
  */
 function resetCards(): void {
-    firstCard?.classList.remove("is-flipped");
-    secondCard?.classList.remove("is-flipped");
-    resetSelection();
-    switchPlayer();
+  firstCard?.classList.remove("is-flipped");
+  secondCard?.classList.remove("is-flipped");
+  resetSelection();
+  switchPlayer();
 }
 
 /**
  * Clears the references to both selected cards.
  */
 function resetSelection(): void {
-    firstCard = null;
-    secondCard = null;
+  firstCard = null;
+  secondCard = null;
 }
 
 /**
  * Cancels the pending card reset timer.
  */
 export function clearGameTimer(): void {
-    clearTimeout(resetTimer);
+  clearTimeout(resetTimer);
 }
 
 /**
  * Switches the current player and updates the player icon.
  */
 function switchPlayer(): void {
-    currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
-    const labelRef = document.querySelector(
-        ".game-header__current-player img"
-    ) as HTMLImageElement;
-    if (!labelRef) return;
-    labelRef.src = getPlayerIcon(currentPlayer, currentTheme);
+  currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
+  const labelRef = document.querySelector(
+    ".game-header__current-player img"
+  ) as HTMLImageElement;
+  if (!labelRef) return;
+  labelRef.src = getPlayerIcon(currentPlayer, currentTheme);
 }

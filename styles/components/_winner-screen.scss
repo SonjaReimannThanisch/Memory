@@ -1,131 +1,131 @@
 .winner {
-    min-height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  font-family: "Red Rose", sans-serif;
+  background-color: #2b2d2c;
+
+  &__confetti {
+    position: absolute;
+    top: 0;
+    width: 85%;
+    max-height: 360px;
+    object-fit: contain;
+  }
+
+  &__content {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    position: relative;
-    text-align: center;
-    font-family: "Red Rose", sans-serif;
+    gap: 12px;
+    z-index: 1;
+    // padding-top: 228px;
+  }
+
+  p {
+    margin: 0;
+    color: white;
+    font-size: 40px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 60px;
+    font-weight: 700;
+    // text-shadow: -3px 0 8px #4dd5bc80;
+    // position: relative;
+    // z-index: 1;
+    // border: none;
+  }
+
+  &__icon {
+    width: 200px;
+    height: 250px;
+    object-fit: contain;
+    margin: 48px 0;
     background-color: #2b2d2c;
+  }
 
-    &__confetti {
-        position: absolute;
-        top: 0;
-        width: 85%;
-        max-height: 360px;
-        object-fit: contain;
-    }
+  button {
+    background: #405c57;
+    color: white;
+    padding: 12px 24px;
+    cursor: pointer;
+    border: 1px solid #4DD5BC;
+    width: 204px;
+    height: 62px;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+  }
 
-    &__content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        z-index: 1;
-        // padding-top: 228px;
+  &--blue .winner__content,
+  &--orange .winner__content {
+    transform: translateY(120px);
+  }
+
+  &--blue h1 {
+    color: #29b6ff;
+  }
+
+  &--orange h1 {
+    color: #ff8a32;
+  }
+
+  &--draw {
+    h1:not(.winner__title-shadow) {
+      color: #4dd5bc;
+      font-size: 180px;
+      line-height: 1;
+      text-shadow: -5px 0 8px #4dd5bc80;
+      position: relative;
+      z-index: 1;
+      border: none;
     }
 
     p {
-        margin: 0;
-        color: white;
-        font-size: 40px;
+      font-size: 40px;
+      font-weight: 400;
     }
+
+    .winner__content {
+      gap: 8px;
+    }
+
+    .winner__icon {
+      margin: 16px 0 32px;
+    }
+
+    img {
+      width: 340px;
+      height: 272px;
+    }
+  }
+
+  &__heading {
+    display: grid;
+    place-items: center;
 
     h1 {
-        margin: 0;
-        font-size: 60px;
-        font-weight: 700;
-        // text-shadow: -3px 0 8px #4dd5bc80;
-        // position: relative;
-        // z-index: 1;
-        // border: none;
+      grid-area: 1 / 1;
+      margin: 0;
     }
+  }
 
-    &__icon {
-        width: 200px;
-        height: 250px;
-        object-fit: contain;
-        margin: 48px 0;
-        background-color: #2b2d2c;
-    }
+  &__title-shadow {
+    display: none;
+  }
 
-    button {
-        background: #405c57;
-        color: white;
-        padding: 12px 24px;
-        cursor: pointer;
-        border: 1px solid #4DD5BC;
-        width: 204px;
-        height: 62px;
-        gap: 10px;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    &--blue .winner__content,
-    &--orange .winner__content {
-        transform: translateY(120px);
-    }
-
-    &--blue h1 {
-        color: #29b6ff;
-    }
-
-    &--orange h1 {
-        color: #ff8a32;
-    }
-
-    &--draw {
-        h1:not(.winner__title-shadow) {
-            color: #4dd5bc;
-            font-size: 180px;
-            line-height: 1;
-            text-shadow: -5px 0 8px #4dd5bc80;
-            position: relative;
-            z-index: 1;
-            border: none;
-        }
-
-        p {
-            font-size: 40px;
-            font-weight: 400;
-        }
-
-        .winner__content {
-            gap: 8px;
-        }
-
-        .winner__icon {
-            margin: 16px 0 32px;
-        }
-
-        img {
-            width: 340px;
-            height: 272px;
-        }
-    }
-
-    &__heading {
-        display: grid;
-        place-items: center;
-
-        h1 {
-            grid-area: 1 / 1;
-            margin: 0;
-        }
-    }
-
-    &__title-shadow {
-        display: none;
-    }
-
-    &--draw .winner__title-shadow {
-        display: block;
-        font-size: 180px;
-        line-height: 1;
-        color: #ffffff;
-        transform: translate(-2px, -2px);
-        text-shadow: none;
-        z-index: 0;
-    }
+  &--draw .winner__title-shadow {
+    display: block;
+    font-size: 180px;
+    line-height: 1;
+    color: #ffffff;
+    transform: translate(-2px, -2px);
+    text-shadow: none;
+    z-index: 0;
+  }
 }

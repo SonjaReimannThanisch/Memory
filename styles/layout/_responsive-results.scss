@@ -1,94 +1,98 @@
 @media (max-width: 1024px) {
-    .winner,
-    .winner.theme--projects {
-        min-height: 100dvh;
 
-        .winner__content {
-            gap: 16px;
-            transform: none;
-        }
+  .winner,
+  .winner.theme--projects {
+    min-height: 100dvh;
 
-        p {
-            font-size: 24px;
-        }
-
-        h1 {
-            font-size: clamp(28px, 7vw, 60px);
-        }
-
-        .winner__icon {
-            width: 140px;
-            height: 180px;
-            margin: 16px 0;
-        }
-
-        button {
-            margin-top: 16px;
-            font-size: 16px;
-            height: 48px;
-        }
-
-        &.winner--draw {
-            h1:not(.winner__title-shadow),
-            .winner__title-shadow {
-                font-size: clamp(64px, 18vw, 128px);
-            }
-
-            .winner__icon {
-                width: 220px;
-                height: 180px;
-                margin: 8px 0;
-            }
-        }
+    .winner__content {
+      gap: 16px;
+      transform: none;
     }
+
+    p {
+      font-size: 24px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 7vw, 60px);
+    }
+
+    .winner__icon {
+      width: 140px;
+      height: 180px;
+      margin: 16px 0;
+    }
+
+    button {
+      margin-top: 16px;
+      font-size: 16px;
+      height: 48px;
+    }
+
+    &.winner--draw {
+
+      h1:not(.winner__title-shadow),
+      .winner__title-shadow {
+        font-size: clamp(64px, 18vw, 128px);
+      }
+
+      .winner__icon {
+        width: 220px;
+        height: 180px;
+        margin: 8px 0;
+      }
+    }
+  }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
-    .game-over,
-    .game-over.theme--projects {
-        gap: 24px;
 
-        .game-over__title,
-        .game-over__title-white {
-            font-size: 64px;
-        }
+  .game-over,
+  .game-over.theme--projects {
+    gap: 24px;
+
+    .game-over__title,
+    .game-over__title-white {
+      font-size: 64px;
+    }
+  }
+
+  .winner,
+  .winner.theme--projects {
+    .winner__content {
+      gap: 8px;
     }
 
-    .winner,
-    .winner.theme--projects {
-        .winner__content {
-            gap: 8px;
-        }
-
-        p {
-            font-size: 20px;
-        }
-
-        h1 {
-            font-size: 32px;
-        }
-
-        .winner__icon {
-            width: 90px;
-            height: 110px;
-            margin: 8px 0;
-        }
-
-        button {
-            margin-top: 8px;
-            height: 40px;
-        }
-
-        &.winner--draw {
-            h1:not(.winner__title-shadow),
-            .winner__title-shadow {
-                font-size: 64px;
-            }
-
-            .winner__icon {
-                width: 140px;
-                height: 110px;
-            }
-        }
+    p {
+      font-size: 20px;
     }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .winner__icon {
+      width: 90px;
+      height: 110px;
+      margin: 8px 0;
+    }
+
+    button {
+      margin-top: 8px;
+      height: 40px;
+    }
+
+    &.winner--draw {
+
+      h1:not(.winner__title-shadow),
+      .winner__title-shadow {
+        font-size: 64px;
+      }
+
+      .winner__icon {
+        width: 140px;
+        height: 110px;
+      }
+    }
+  }
 }

@@ -1,25 +1,25 @@
 #field {
-    display: grid;
-    grid-template-columns: repeat(var(--columns), 120px);
-    gap: 16px;
-    width: fit-content;
-    margin: 54px auto 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 120px);
+  gap: 16px;
+  width: fit-content;
+  margin: 54px auto 0;
 }
 
 .game {
-    margin: 41px auto 0;
-    max-width: 1217px;
+  margin: 41px auto 0;
+  max-width: 1217px;
 }
 
 .game:has(#field .card:nth-child(32)) {
-    margin-top: 26px;
+  margin-top: 26px;
 
-    #field {
-        margin-top: 18px;
-        gap: 10px;
-    }
+  #field {
+    margin-top: 18px;
+    gap: 10px;
+  }
 
-    .card {
-        height: min(120px, calc((100dvh - 150px) / 6));
-    }
+  .card {
+    height: min(120px, calc((100dvh - 150px) / 6));
+  }
 }

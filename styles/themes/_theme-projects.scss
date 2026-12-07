@@ -1,176 +1,183 @@
 body:has(.game--projects) {
-    background-color: #fff;
+  background-color: #fff;
 }
 
 .game--projects {
-    background-color: #ffffff;
-    color: #303131;
-        &, button, span, p, h1, h2, h3 {
-        font-family: "Figtree", sans-serif;
-    }
+  background-color: #ffffff;
+  color: #303131;
+
+  &,
+  button,
+  span,
+  p,
+  h1,
+  h2,
+  h3 {
+    font-family: "Figtree", sans-serif;
+  }
+
+  font-weight: 700;
+
+  .game-header {
+    width: 100%;
+    height: 102px;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f0f3f4;
+    border-radius: 10px;
+    border-color: #217b9b;
+    font-family: "Figtree", sans-serif;
+    font-size: 32px;
+  }
+
+  .game-header__score {
+    width: auto;
+    height: 54px;
+    padding: 0 16px;
+    gap: 40px;
+    background-color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .game-header__score-player {
+    gap: 6px;
+    font-size: 30px;
     font-weight: 700;
+    color: #097FC5;
+  }
 
-    .game-header {
-        width: 100%;
-        height: 102px;
-        box-sizing: border-box;
-        max-width: 100%;
-        padding: 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #f0f3f4;
-        border-radius: 10px;
-        border-color: #217b9b;
-        font-family: "Figtree", sans-serif;
-        font-size: 32px;
+  .game-header__score-player:first-child {
+    order: 2;
+  }
+
+  .game-header__score-player.two {
+    order: 1;
+    color: #EA6900;
+  }
+
+  .game-header__score-player img {
+    width: 20px;
+    height: 25px;
+  }
+
+  .game-header__current-player {
+    color: #217b9b;
+    font-size: 32px;
+    font-weight: 700;
+    gap: 18px;
+
+    img {
+      width: 25px;
+      height: 34px;
+      padding: 0;
+      filter: brightness(0) invert(1);
     }
+  }
 
-    .game-header__score {
-        width: auto;
-        height: 54px;
-        padding: 0 16px;
-        gap: 40px;
-        background-color: #fff;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        box-sizing: border-box;
+  .game-header__player-label {
+    width: 41px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1e7594;
+    border-radius: 5px;
+
+    &:has(img[src$="chess_pawn_orange_s.svg"]) {
+      background-color: #EA6900;
     }
+  }
 
-    .game-header__score-player {
-        gap: 6px;
-        font-size: 30px;
-        font-weight: 700;
-        color: #097FC5;
-    }
+  .game-header__exit {
+    min-width: 172px;
+    height: 54px;
+    padding: 12px 20px;
+    background-color: #bfe5f2;
+    color: #217b9b;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 20px;
+  }
 
-    .game-header__score-player:first-child {
-        order: 2;
-    }
+  .game-header__exit img {
+    width: 30px;
+    height: 30px;
+    background: none;
+    filter: brightness(0) saturate(100%) invert(37%) sepia(35%) saturate(1160%) hue-rotate(153deg) brightness(93%);
+  }
 
-    .game-header__score-player.two {
-        order: 1;
-        color: #EA6900;
-    }
+  .card__face--front {
+    background: #1E7594;
+    border-radius: 13px;
+  }
 
-    .game-header__score-player img {
-        width: 20px;
-        height: 25px;
-    }
+  .card__face--back {
+    background-color: #EAF2F4;
+    border-radius: 13px;
+  }
 
-    .game-header__current-player {
-        color: #217b9b;
-        font-size: 32px;
-        font-weight: 700;
-        gap: 18px;
+  .game-header__score-player span:not([id]) {
+    display: none;
+  }
 
-        img {
-            width: 25px;
-            height: 34px;
-            padding: 0;
-            filter: brightness(0) invert(1);
-        }
-    }
+  .exit-popup {
+    width: 460px;
+    padding: 40px;
+    box-sizing: border-box;
+    background-color: #F0F6F9;
+    border-radius: 20px;
+    text-align: center;
+    animation: popup-in 300ms ease-out;
+  }
 
-    .game-header__player-label {
-        width: 41px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #1e7594;
-        border-radius: 5px;
+  .exit-popup h3 {
+    color: #285466;
+    font-family: "Figtree", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 48px;
+  }
 
-        &:has(img[src$="chess_pawn_orange_s.svg"]) {
-            background-color: #EA6900;
-        }
-    }
+  #back-to-game,
+  #confirm-exit {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: "Figtree", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 3px 3px 5px 0px #2F2E2E33;
 
-    .game-header__exit {
-        min-width: 172px;
-        height: 54px;
-        padding: 12px 20px;
-        background-color: #bfe5f2;
-        color: #217b9b;
-        border: none;
-        border-radius: 10px;
-        font-weight: 700;
-        font-size: 20px;
-    }
+  }
 
-    .game-header__exit img {
-        width: 30px;
-        height: 30px;
-        background: none;
-        filter: brightness(0) saturate(100%) invert(37%) sepia(35%)
-        saturate(1160%) hue-rotate(153deg) brightness(93%);
-    }
+  #back-to-game {
+    background-color: #BFE5F2;
+    color: #1e7594;
+  }
 
-    .card__face--front {
-        background: #1E7594;
-        border-radius: 13px;
-    }
-
-    .card__face--back {
-        background-color: #EAF2F4;
-        border-radius: 13px;
-    }
-
-    .game-header__score-player span:not([id]) {
-        display: none;
-    }
-
-    .exit-popup {
-        width: 460px;
-        padding: 40px;
-        box-sizing: border-box;
-        background-color: #F0F6F9;
-        border-radius: 20px;
-        text-align: center;
-        animation: popup-in 300ms ease-out;
-    }
-
-    .exit-popup h3 {
-        color: #285466;
-        font-family: "Figtree", sans-serif;
-        font-size: 26px;
-        font-weight: 700;
-        line-height: 1.4;
-        margin-bottom: 48px;
-    }
-
-    #back-to-game,
-    #confirm-exit {
-        border: none;
-        border-radius: 10px;
-        padding: 14px 20px;
-        font-family: "Figtree", sans-serif;
-        font-weight: 700;
-        font-size: 16px;
-        box-shadow: 3px 3px 5px 0px #2F2E2E33;
-
-    }
-
-    #back-to-game {
-        background-color: #BFE5F2;
-        color: #1e7594;
-    }
-
-    #confirm-exit {
-        background-color: #FD8A81;
-        color: #fff;
-    }
+  #confirm-exit {
+    background-color: #FD8A81;
+    color: #fff;
+  }
 }
 
 @keyframes popup-in {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
