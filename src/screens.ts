@@ -7,7 +7,7 @@ import { getPlayerIcon } from "./utils";
 export function renderStartScreen(): string {
   return `
         <section class="start-screen">
-            <main>
+            <div class="start-screen__content">
                 <div class="start-screen__headline">
                     <p>It's playtime.</p>
                     <h1>Ready to play?</h1>
@@ -20,7 +20,7 @@ export function renderStartScreen(): string {
                 <div class="start-screen__image">
                     <img src="/memory/icons/stadia_controller.svg" alt="Controller">
                 </div>
-            </main>
+            </div>
         </section>
     `;
 }
@@ -68,7 +68,7 @@ function renderSettingsPreview(): string {
         <span>Board size</span>
         <button id="start-game-button">
           <img src="/memory/icons/smart_display.svg" alt="">
-          <h4>Start</h4>
+          <span>Start</span>
         </button>
       </div>
     </div>
