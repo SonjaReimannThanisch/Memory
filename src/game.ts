@@ -1,4 +1,3 @@
-import { renderGameOver } from "./screens";
 import { getPlayerIcon } from "./main";
 
 let firstCard: HTMLElement | null = null;
@@ -11,17 +10,13 @@ let totalPairs = 0;
 let onGameOver: (blue: number, orange: number) => void;
 let currentTheme = "code";
 
-// export function bindCardFlip(fieldRef: HTMLElement, player: string) {
-//     currentPlayer = player;
-//     totalPairs = fieldRef.querySelectorAll(".card").length / 2;
-//     matchedPairs = 0;
-//     fieldRef.addEventListener("click", (event) => {
-//         let target = event.target as HTMLElement;
-//         let card = target.closest(".card") as HTMLElement | null;
-//         if (card) selectCard(card);
-//     });
-// }
-
+/**
+ * Initialises the game state and binds card click eventss.
+ * @param fieldRef - Game board element.
+ * @param player - Starting player.
+ * @param onFinish - Callback invoked when the game ends.
+ * @param theme - Selected game theme.
+ */
 export function bindCardFlip(
     fieldRef: HTMLElement,
     player: string,
@@ -34,6 +29,11 @@ export function bindCardFlip(
     fieldRef.addEventListener("click", handleCardClick);
 }
 
+/**
+ * Resets the game state for a new round.
+ * @param fieldRef - Game board element.
+ * @param player - Starting player.
+ */
 function resetGame(fieldRef: HTMLElement, player: string) {
     currentPlayer = player;
     blueScore = 0;
@@ -44,12 +44,20 @@ function resetGame(fieldRef: HTMLElement, player: string) {
     totalPairs = fieldRef.querySelectorAll(".card").length / 2;
 }
 
+/**
+ * Identifies and selects the clicked card.
+ * @param event - Mouse click eventss.
+ */
 function handleCardClick(event: MouseEvent) {
     let target = event.target as HTMLElement;
     let card = target.closest(".card") as HTMLElement | null;
     if (card) selectCard(card);
 }
 
+/**
+ * Flips a valid card and checks the selected pair.
+ * @param card - Selected card element.
+ */
 function selectCard(card: HTMLElement) {
     if (secondCard || card.classList.contains("is-flipped")) return;
     if (!firstCard) {
@@ -62,6 +70,9 @@ function selectCard(card: HTMLElement) {
     checkCards();
 }
 
+/**
+ * Checks whether the selected cards match and updates the game state.
+ */
 function checkCards() {
     if (!firstCard || !secondCard) return;
     if (firstCard.dataset.value === secondCard.dataset.value) {
@@ -74,10 +85,16 @@ function checkCards() {
     setTimeout(resetCards, 1500);
 }
 
+/**
+ * Invokes the game over callback with the final scores.
+ */
 function endGame() {
     onGameOver(blueScore, orangeScore);
 }
 
+/**
+ * Increases the current player's score and updates the score display.
+ */
 function addPoint() {
     currentPlayer === "blue" ? blueScore++ : orangeScore++;
     let scoreRef = document.getElementById(`${currentPlayer}-score`);
@@ -86,6 +103,9 @@ function addPoint() {
     }
 }
 
+/**
+ * Flips unmatched cards back, resets the selection and switches players.
+ */
 function resetCards() {
     firstCard?.classList.remove("is-flipped");
     secondCard?.classList.remove("is-flipped");
@@ -93,11 +113,17 @@ function resetCards() {
     switchPlayer();
 }
 
+/**
+ * Clears the references to both selected cards.
+ */
 function resetSelection() {
     firstCard = null;
     secondCard = null;
 }
 
+/**
+ * Switches the current player and updates the player icon.
+ */
 function switchPlayer() {
     currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
     let labelRef = document.querySelector(
