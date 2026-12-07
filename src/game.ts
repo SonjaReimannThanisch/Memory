@@ -1,4 +1,4 @@
-import { getPlayerIcon } from "./main";
+import { getPlayerIcon } from "./utils";
 
 let firstCard: HTMLElement | null = null;
 let secondCard: HTMLElement | null = null;
@@ -11,7 +11,7 @@ let onGameOver: (blue: number, orange: number) => void;
 let currentTheme = "code";
 
 /**
- * Initialises the game state and binds card click eventss.
+ * Initialises the game state and binds card click events.
  * @param fieldRef - Game board element.
  * @param player - Starting player.
  * @param onFinish - Callback invoked when the game ends.
@@ -38,19 +38,18 @@ function resetGame(fieldRef: HTMLElement, player: string) {
     currentPlayer = player;
     blueScore = 0;
     orangeScore = 0;
-    firstCard = null;
-    secondCard = null;
     matchedPairs = 0;
     totalPairs = fieldRef.querySelectorAll(".card").length / 2;
+    resetSelection();
 }
 
 /**
  * Identifies and selects the clicked card.
- * @param event - Mouse click eventss.
+ * @param event - Mouse click events.
  */
 function handleCardClick(event: MouseEvent) {
-    let target = event.target as HTMLElement;
-    let card = target.closest(".card") as HTMLElement | null;
+    const target = event.target as HTMLElement;
+    const card = target.closest(".card") as HTMLElement | null;
     if (card) selectCard(card);
 }
 
@@ -97,7 +96,7 @@ function endGame() {
  */
 function addPoint() {
     currentPlayer === "blue" ? blueScore++ : orangeScore++;
-    let scoreRef = document.getElementById(`${currentPlayer}-score`);
+    const scoreRef = document.getElementById(`${currentPlayer}-score`);
     if (scoreRef) {
         scoreRef.textContent = String(currentPlayer === "blue" ? blueScore : orangeScore);
     }
@@ -126,7 +125,7 @@ function resetSelection() {
  */
 function switchPlayer() {
     currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
-    let labelRef = document.querySelector(
+    const labelRef = document.querySelector(
         ".game-header__current-player img"
     ) as HTMLImageElement;
     if (!labelRef) return;

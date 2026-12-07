@@ -82,6 +82,10 @@ body:has(.game--projects) {
         justify-content: center;
         background-color: #1e7594;
         border-radius: 5px;
+
+        &:has(img[src$="chess_pawn_orange_s.svg"]) {
+            background-color: #EA6900;
+        }
     }
 
     .game-header__exit {

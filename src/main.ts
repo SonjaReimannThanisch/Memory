@@ -9,6 +9,7 @@ import {
     renderSettings,
     renderStartScreen
 } from "./screens";
+import { getPlayerIcon } from "./utils";
 let currentTheme = "code";
 
 /**
@@ -102,7 +103,7 @@ function bindSettingsEvents() {
  */
 function getBoardSize() {
     let boardRef = document.querySelector(
-        'input[name="player"]:checked'
+        'input[name="board"]:checked'
     ) as HTMLInputElement;
     return Number(boardRef.value);
 }
@@ -181,20 +182,6 @@ function setCurrentPlayer(player: string, theme: string): void {
     ) as HTMLImageElement;
     if (!labelRef) return;
     labelRef.src = getPlayerIcon(player, theme);
-}
-
-/**
- * Resolves the player icon path for the selected theme.
- * @param player - Player identifier.
- * @param theme - Selected game theme.
- * @returns The corresponding icon path.
- */
-export function getPlayerIcon(player: string, theme: string): string {
-    let icon = player === "blue"
-        ? "chess_pawn_blue_s.svg"
-        : "chess_pawn_orange_s.svg";
-    if (theme === "projects") return `/memory/icons_bright/${icon}`;
-    return `/memory/icons/${player === "blue" ? "label.svg" : "labelOrange.svg"}`;
 }
 
 /**
