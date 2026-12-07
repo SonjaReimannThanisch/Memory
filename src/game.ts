@@ -9,6 +9,7 @@ let matchedPairs = 0;
 let totalPairs = 0;
 let onGameOver: (blue: number, orange: number) => void;
 let currentTheme = "code";
+let resetTimer: ReturnType<typeof setTimeout>;
 
 /**
  * Initialises the game state and binds card click events.
@@ -81,7 +82,7 @@ function checkCards() {
         if (matchedPairs === totalPairs) endGame();
         return;
     }
-    setTimeout(resetCards, 1500);
+    resetTimer = setTimeout(resetCards, 1500);
 }
 
 /**
@@ -118,6 +119,13 @@ function resetCards() {
 function resetSelection() {
     firstCard = null;
     secondCard = null;
+}
+
+/**
+ * Cancels the pending card reset timer.
+ */
+export function clearGameTimer() {
+    clearTimeout(resetTimer);
 }
 
 /**

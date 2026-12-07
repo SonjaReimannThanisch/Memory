@@ -1,6 +1,6 @@
 import "../styles/style.scss";
 import { createCards } from "./card";
-import { bindCardFlip } from "./game";
+import { bindCardFlip, clearGameTimer } from "./game";
 import {
     renderExitPopup,
     renderGame,
@@ -78,6 +78,7 @@ function showStartScreen() {
  * Renders the settings screen and binds its interactive controls.
  */
 function showSettings() {
+    clearGameTimer();
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
