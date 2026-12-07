@@ -40,7 +40,7 @@ function showWinnerPreview() {
 }
 
 /**
- * Displays the game over screen followed by the final result
+ * Displays the game over screen followed by the final result.
  * @param blue - Final score of the blue player.
  * @param orange - Final score of the orange player.
  */
