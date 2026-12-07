@@ -47,7 +47,7 @@ const projectValues = [
  * @param theme - Selected game theme.
  */
 export function createCards(fieldRef: HTMLElement, amount: number, theme: string): void {
-    let cards = createCardPairs(amount, theme);
+    const cards = createCardPairs(amount, theme);
     cards.forEach((value) => {
         fieldRef.innerHTML += createCard(value);
     });
@@ -80,9 +80,9 @@ export function createCard(value: string) {
  * @returns An array of shuffled card pairs.
  */
 function createCardPairs(amount: number, theme: string): string[] {
-  const values = shuffleArray([...getCardValues(theme)]);
-  const selected = values.slice(0, amount / 2);
-  return shuffleArray([...selected, ...selected]);
+    const values = shuffleArray([...getCardValues(theme)]);
+    const selected = values.slice(0, amount / 2);
+    return shuffleArray([...selected, ...selected]);
 }
 
 /**

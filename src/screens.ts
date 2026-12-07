@@ -1,3 +1,5 @@
+import { getPlayerIcon } from "./utils";
+
 /**
  * Generates the HTML structure of the start screen.
  * @returns The start screen HTML.
@@ -123,13 +125,16 @@ function renderBoardSettings() {
  * @returns The game screen HTML.
  */
 export function renderGame(theme: string) {
-    let blueIcon = theme === "projects"
-        ? "/memory/icons_bright/chess_pawn_blue_s.svg"
-        : "/memory/icons/label.svg";
+    // let blueIcon = theme === "projects"
+    //     ? "/memory/icons_bright/chess_pawn_blue_s.svg"
+    //     : "/memory/icons/label.svg";
 
-    let orangeIcon = theme === "projects"
-        ? "/memory/icons_bright/chess_pawn_orange_s.svg"
-        : "/memory/icons/labelOrange.svg";
+    // let orangeIcon = theme === "projects"
+    //     ? "/memory/icons_bright/chess_pawn_orange_s.svg"
+    //     : "/memory/icons/labelOrange.svg";
+    const blueIcon = getPlayerIcon("blue", theme);
+    const orangeIcon = getPlayerIcon("orange", theme);
+
     return `
         <section class="game">
             <header class="game-header">
@@ -188,8 +193,11 @@ export function renderExitPopup() {
  * @returns The game over screen HTML.
  */
 export function renderGameOver(blue: number, orange: number, theme = "code") {
-    let blueIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_blue_s.svg": "/memory/icons/label.svg";
-    let orangeIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_orange_s.svg": "/memory/icons/labelOrange.svg";
+    // let blueIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_blue_s.svg": "/memory/icons/label.svg";
+    // let orangeIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_orange_s.svg": "/memory/icons/labelOrange.svg";
+    const blueIcon = getPlayerIcon("blue", theme);
+    const orangeIcon = getPlayerIcon("orange", theme);
+
     return `
         <section class="game-over ${theme === "projects" ? "theme--projects" : ""}">
             <div class="game-over__heading">
@@ -221,10 +229,12 @@ export function renderGameOver(blue: number, orange: number, theme = "code") {
  * @returns The winner or draw screen HTML.
  */
 export function renderWinner(blue: number, orange: number, theme = "code") {
-    let winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
+    const winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
     let icon = winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg";
+
     if (theme === "projects") {icon = winner === "draw" ? "icon_red.svg" : winner === "blue" ? "chess_pawn_blue.svg" : "chess_pawn_orange.svg";}
-    let iconPath = theme === "projects" ? "icons_bright" : "icons";
+    const iconPath = theme === "projects" ? "icons_bright" : "icons";
+
     return `
         <section class="winner winner--${winner} ${theme === "projects" ? "theme--projects" : ""}">
             ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
