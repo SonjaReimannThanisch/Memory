@@ -55,7 +55,7 @@ export function showGameResults(blue: number, orange: number) {
 }
 
 /**
- * Binds the button that returns to the start screen
+ * Binds the button that returns to the start screen.
  */
 function bindBackToStart() {
     let buttonRef = document.getElementById("back-to-start");
@@ -77,10 +77,16 @@ function showStartScreen() {
  * Renders the settings screen and binds its interactive controls.
  */
 function showSettings() {
-    console.log("showSettings läuft");
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderSettings();
+    bindSettingsEvents();
+}
+
+/**
+ * Binds the theme selection and start button events.
+ */
+function bindSettingsEvents() {
     document.querySelectorAll('input[name="theme"]').forEach(input => {
         input.addEventListener("change", updateThemePreview);
     });
@@ -96,7 +102,7 @@ function showSettings() {
  */
 function getBoardSize() {
     let boardRef = document.querySelector(
-        'input[name ="board"]:checked'
+        'input[name="player"]:checked'
     ) as HTMLInputElement;
     return Number(boardRef.value);
 }
