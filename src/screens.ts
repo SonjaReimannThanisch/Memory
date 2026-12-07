@@ -4,7 +4,7 @@ import { getPlayerIcon } from "./utils";
  * Generates the HTML structure of the start screen.
  * @returns The start screen HTML.
  */
-export function renderStartScreen() {
+export function renderStartScreen(): string {
     return `
         <section class="start-screen">
             <main>
@@ -29,7 +29,7 @@ export function renderStartScreen() {
  * Generates the settings screen with its options and theme preview.
  * @returns The settings screen HTML.
  */
-export function renderSettings() {
+export function renderSettings(): string {
     return `
         <section class="settings">
             <div class="settings__headline">
@@ -69,7 +69,7 @@ export function renderSettings() {
  * Generates the available game theme options.
  * @returns The theme selection HTML.
  */
-function renderThemeSettings() {
+function renderThemeSettings(): string {
     return `
         <div class="settings__group">
             <h3>
@@ -88,7 +88,7 @@ function renderThemeSettings() {
  * Generates the starting player selection options.
  * @returns The player selection HTML.
  */
-function renderPlayerSettings() {
+function renderPlayerSettings(): string {
     return `
         <div class="settings__group">
             <h3>
@@ -105,7 +105,7 @@ function renderPlayerSettings() {
  * Generates the available board size options.
  * @returns The board size selection HTML.
  */
-function renderBoardSettings() {
+function renderBoardSettings(): string {
     return `
         <div class="settings__group">
             <h3>
@@ -124,14 +124,7 @@ function renderBoardSettings() {
  * @param theme - Selected game theme.
  * @returns The game screen HTML.
  */
-export function renderGame(theme: string) {
-    // let blueIcon = theme === "projects"
-    //     ? "/memory/icons_bright/chess_pawn_blue_s.svg"
-    //     : "/memory/icons/label.svg";
-
-    // let orangeIcon = theme === "projects"
-    //     ? "/memory/icons_bright/chess_pawn_orange_s.svg"
-    //     : "/memory/icons/labelOrange.svg";
+export function renderGame(theme: string): string {
     const blueIcon = getPlayerIcon("blue", theme);
     const orangeIcon = getPlayerIcon("orange", theme);
 
@@ -173,7 +166,7 @@ export function renderGame(theme: string) {
  * Generates the exit confirmation popup.
  * @returns The exit popup HTML.
  */
-export function renderExitPopup() {
+export function renderExitPopup(): string {
     return `
         <div class="exit-overlay">
             <div class="exit-popup">
@@ -192,9 +185,7 @@ export function renderExitPopup() {
  * @param theme - Selected game theme.
  * @returns The game over screen HTML.
  */
-export function renderGameOver(blue: number, orange: number, theme = "code") {
-    // let blueIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_blue_s.svg": "/memory/icons/label.svg";
-    // let orangeIcon = theme === "projects"? "/memory/icons_bright/chess_pawn_orange_s.svg": "/memory/icons/labelOrange.svg";
+export function renderGameOver(blue: number, orange: number, theme = "code"): string {
     const blueIcon = getPlayerIcon("blue", theme);
     const orangeIcon = getPlayerIcon("orange", theme);
 
@@ -228,7 +219,7 @@ export function renderGameOver(blue: number, orange: number, theme = "code") {
  * @param theme - Selected game theme.
  * @returns The winner or draw screen HTML.
  */
-export function renderWinner(blue: number, orange: number, theme = "code") {
+export function renderWinner(blue: number, orange: number, theme = "code"): string {
     const winner = blue === orange ? "draw" : blue > orange ? "blue" : "orange";
     let icon = winner === "draw" ? "scale.svg" : winner === "blue" ? "Player.svg" : "chess_pawn-winner.svg";
 
