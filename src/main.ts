@@ -10,34 +10,14 @@ import {
     renderStartScreen
 } from "./screens";
 import { getPlayerIcon } from "./utils";
+const GAME_OVER_DELAY = 1500;
 let currentTheme = "code";
 
 /**
  * Initialises the application by displaying the start screen.
  */
-function init() {
+function init(): void {
     showStartScreen();
-    // showGameOverPreview();
-    // showWinnerPreview();
-}
-
-/**
- * Displays a game over preview with sample scores.
- */
-function showGameOverPreview() {
-    const appRef = document.getElementById("app");
-    if (!appRef) return;
-    appRef.innerHTML = renderGameOver(2, 4, "projects");
-}
-
-/**
- * Displays a winner preview with sample scores.
- */
-function showWinnerPreview() {
-    let appRef = document.getElementById("app");
-    if (!appRef) return;
-    appRef.innerHTML = renderWinner(2, 4, "projects");
-    bindBackToStart();
 }
 
 /**
@@ -45,20 +25,20 @@ function showWinnerPreview() {
  * @param blue - Final score of the blue player.
  * @param orange - Final score of the orange player.
  */
-export function showGameResults(blue: number, orange: number) {
+export function showGameResults(blue: number, orange: number): void {
     let appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderGameOver(blue, orange, currentTheme);
     setTimeout(() => {
         appRef.innerHTML = renderWinner(blue, orange, currentTheme);
         bindBackToStart();
-    }, 1500);
+    }, GAME_OVER_DELAY);
 }
 
 /**
  * Binds the button that returns to the start screen.
  */
-function bindBackToStart() {
+function bindBackToStart(): void {
     let buttonRef = document.getElementById("back-to-start");
     buttonRef?.addEventListener("click", showStartScreen);
 }
@@ -66,7 +46,7 @@ function bindBackToStart() {
 /**
  * Renders the start screen and binds the play button.
  */
-function showStartScreen() {
+function showStartScreen(): void {
     const appRef = document.getElementById("app");
     if (!appRef) return;
     appRef.innerHTML = renderStartScreen();
@@ -77,7 +57,7 @@ function showStartScreen() {
 /**
  * Renders the settings screen and binds its interactive controls.
  */
-function showSettings() {
+function showSettings(): void {
     clearGameTimer();
     let appRef = document.getElementById("app");
     if (!appRef) return;
@@ -88,7 +68,7 @@ function showSettings() {
 /**
  * Binds the theme selection and start button events.
  */
-function bindSettingsEvents() {
+function bindSettingsEvents(): void {
     document.querySelectorAll('input[name="theme"]').forEach(input => {
         input.addEventListener("change", updateThemePreview);
     });
@@ -115,7 +95,7 @@ function getBoardSize() {
  * @param player - Starting player.
  * @param theme - Selected game theme.
  */
-function showGame(boardSize: number, player: string, theme: string) {
+function showGame(boardSize: number, player: string, theme: string): void {
     currentTheme = theme;
     let appRef = document.getElementById("app");
     if (!appRef) return;
@@ -156,7 +136,7 @@ function setupGame(fieldRef: HTMLElement, boardSize: number, player: string, the
  * @param fieldRef - Game board element.
  * @param boardSize - Number of cards on the board.
  */
-function setBoardSize(fieldRef: HTMLElement, boardSize: number) {
+function setBoardSize(fieldRef: HTMLElement, boardSize: number): void {
     let columns = boardSize === 16 ? 4 : 6;
     fieldRef.style.setProperty("--columns", `${columns}`);
 }
@@ -188,7 +168,7 @@ function setCurrentPlayer(player: string, theme: string): void {
 /**
  * Binds the button that opens the exit confirmation popup.
  */
-function bindExitButton() {
+function bindExitButton(): void {
     let exitRef = document.querySelector(".game-header__exit");
     exitRef?.addEventListener("click", showExitPopup);
 }
@@ -196,7 +176,7 @@ function bindExitButton() {
 /**
  * Renders the exit confirmation popup and binds its buttons.
  */
-function showExitPopup() {
+function showExitPopup(): void {
     let gameRef = document.querySelector(".game");
     gameRef?.insertAdjacentHTML("beforeend", renderExitPopup());
     bindExitPopupButtons();
@@ -205,7 +185,7 @@ function showExitPopup() {
 /**
  * Binds the buttons for continuing or exiting the game.
  */
-function bindExitPopupButtons() {
+function bindExitPopupButtons(): void {
     let backRef = document.getElementById("back-to-game");
     let exitRef = document.getElementById("confirm-exit");
 
@@ -216,14 +196,14 @@ function bindExitPopupButtons() {
 /**
  * Removes the exit confirmation overlay.
  */
-function closeExitPopup() {
+function closeExitPopup(): void {
     document.querySelector(".exit-overlay")?.remove();
 }
 
 /**
  * Updates the preview image to match the selected theme.
  */
-function updateThemePreview() {
+function updateThemePreview(): void {
     let preview = document.getElementById("theme-preview") as HTMLImageElement;
     if (!preview) return;
     preview.src = getTheme() === "projects"
