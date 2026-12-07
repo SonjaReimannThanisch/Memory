@@ -38,8 +38,14 @@ const projectValues = [
     "icons_bright/polloloco.svg",
     "icons_bright/shark.svg",
     "icons_bright/Vapp.svg",
-]
+];
 
+/**
+ * Creates and renders the cards on the game board.
+ * @param fieldRef - Game board element.
+ * @param amount - Number of cards to create.
+ * @param theme - Selected game theme.
+ */
 export function createCards(fieldRef: HTMLElement, amount: number, theme: string): void {
     let cards = createCardPairs(amount, theme);
     cards.forEach((value) => {
@@ -47,6 +53,11 @@ export function createCards(fieldRef: HTMLElement, amount: number, theme: string
     });
 }
 
+/**
+ * Generates the HTML structure of a single card.
+ * @param value - Image path of the card.
+ * @returns The generated card HTML.
+ */
 export function createCard(value: string) {
     return `
         <button class="card" data-value="${value}">
@@ -62,16 +73,32 @@ export function createCard(value: string) {
     `;
 }
 
+/**
+ * Creates matching card pairs and shuffles their order.
+ * @param amount - Total number of cards.
+ * @param theme - Selected game theme.
+ * @returns An array of shuffled card pairs.
+ */
 function createCardPairs(amount: number, theme: string): string[] {
   const values = shuffleArray([...getCardValues(theme)]);
   const selected = values.slice(0, amount / 2);
   return shuffleArray([...selected, ...selected]);
 }
 
-function getCardValues(theme: string):string[] {
+/**
+ * Retrieves the card image paths for the selected theme.
+ * @param theme - Selected game theme.
+ * @returns An array of theme-specific image paths.
+ */
+function getCardValues(theme: string): string[] {
     return theme === "projects" ? projectValues : cardValues;
 }
 
+/**
+ * Shuffles an array in place using the Fisher-Yates algorithm.
+ * @param array - Array to shuffle.
+ * @returns The shuffled array.
+ */
 function shuffleArray(array: string[]) {
     for (let i = array.length - 1; i > 0; i--) {
         const randomIndex = Math.floor(Math.random() * (i + 1));
