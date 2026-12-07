@@ -15,7 +15,6 @@
     .game-over__title {
         color: #FD5B4F;
         font-size: 130px;
-        // font-size: clamp(48px, 8vw, 100px);
         font-family: "Figtree", sans-serif;
         text-transform: uppercase;
         font-weight: 800;
@@ -30,12 +29,6 @@
         color: #fff;
         font-size: 40px;
         font-weight: 500;
-    }
-
-    .game-over__score {
-        background: #fff;
-        border-radius: 8px;
-        padding: 16px;
     }
 
     .game-over__score {

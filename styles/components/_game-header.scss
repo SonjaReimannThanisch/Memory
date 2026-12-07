@@ -22,14 +22,13 @@
         font-weight: 700;
         font-size: 24px;
         line-height: 100%;
-        letter-spacing: 0%;
+        letter-spacing: 0;
         color: #2BB1FF;
 
         img {
             width: 24px;
             height: 20px;
         }
-;
     }
 
     &__score-player.two {
@@ -63,7 +62,7 @@
         border: 1px solid #65afa0;
         background-color: #86e9d633;
         cursor: pointer;
-        gap: 10px;;
+        gap: 10px;
         padding: 16px 24px;
         white-space: nowrap;
 

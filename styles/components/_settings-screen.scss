@@ -39,6 +39,8 @@
     }
 
     label:has(input[name="theme"]:checked) {
+        position: relative;
+
         &::after {
             content: "";
             position: relative;
@@ -48,10 +50,6 @@
             background-color: #f0ea6e;
             flex-shrink: 0;
         }
-    }
-
-    label:has(input[name="theme"]:checked) {
-        position: relative;
 
         &::before {
             content: "";
@@ -91,7 +89,6 @@
     &__content {
         display: flex;
         justify-content: space-between;
-        // width: calc(100vw - 340px);
         width: 1103px;
     }
 
