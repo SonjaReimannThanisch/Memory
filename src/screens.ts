@@ -129,6 +129,11 @@ function renderBoardSettings(): string {
     `;
 }
 
+/**
+ * Generates the game screen.
+ * @param theme - Selected game theme.
+ * @returns The game screen HTML.
+ */
 export function renderGame(theme: string): string {
   return `
     <section class="game">
@@ -191,6 +196,13 @@ export function renderExitPopup(): string {
     `;
 }
 
+/**
+ * Generates the game over screen.
+ * @param blue - Final score of the blue player.
+ * @param orange - Final score of the orange player.
+ * @param theme - Selected game theme.
+ * @returns The game over screen HTML.
+ */
 export function renderGameOver(blue: number, orange: number, theme = "code"): string {
   return `
     <section class="game-over ${theme === "projects" ? "theme--projects" : ""}">
