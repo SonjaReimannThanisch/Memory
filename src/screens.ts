@@ -13,12 +13,12 @@ export function renderStartScreen(): string {
                     <h1>Ready to play?</h1>
                 </div>
                 <button class="start-screen__button" id="play-button">
-                    <img src="/memory/icons/stadia_controllermini.svg" alt="Controller">
+                    <img src="/Memory/icons/stadia_controllermini.svg" alt="Controller">
                     <span>Play</span>
-                    <img src="/memory/icons/Arrow 1mini.svg" alt="arrow next">
+                    <img src="/Memory/icons/Arrow 1mini.svg" alt="arrow next">
                 </button>
                 <div class="start-screen__image">
-                    <img src="/memory/icons/stadia_controller.svg" alt="Controller">
+                    <img src="/Memory/icons/stadia_controller.svg" alt="Controller">
                 </div>
             </div>
         </section>
@@ -58,7 +58,7 @@ function renderSettingsPreview(): string {
   return `
     <div class="settings__preview-area">
       <div class="settings__preview">
-        <img id="theme-preview" src="/memory/icons/Frame 629.svg" alt="Game theme preview">
+        <img id="theme-preview" src="/Memory/icons/Frame 629.svg" alt="Game theme preview">
       </div>
       <div class="settings__preview-bar">
         <span>Game theme</span>
@@ -67,7 +67,7 @@ function renderSettingsPreview(): string {
         <span class="settings__divider"></span>
         <span>Board size</span>
         <button id="start-game-button">
-          <img src="/memory/icons/smart_display.svg" alt="">
+          <img src="/Memory/icons/smart_display.svg" alt="">
           <span>Start</span>
         </button>
       </div>
@@ -83,7 +83,7 @@ function renderThemeSettings(): string {
   return `
         <div class="settings__group">
             <h3>
-                <img src="/memory/icons/palette.svg" alt="palette">
+                <img src="/Memory/icons/palette.svg" alt="palette">
                 Game themes
             </h3>
             <label><input type="radio" name="theme" value="code" checked> Code vibes theme</label>
@@ -102,7 +102,7 @@ function renderPlayerSettings(): string {
   return `
         <div class="settings__group">
             <h3>
-                <img src="/memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
+                <img src="/Memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
                 Choose player
             </h3>
             <label><input type="radio" name="player" value="blue" checked> Blue</label>
@@ -119,7 +119,7 @@ function renderBoardSettings(): string {
   return `
         <div class="settings__group">
             <h3>
-                <img src="/memory/icons/style.svg" alt="grid">
+                <img src="/Memory/icons/style.svg" alt="grid">
                 Board size
             </h3>
             <label><input type="radio" name="board" value="16" checked> 16 cards</label>
@@ -173,7 +173,7 @@ function renderGameHeader(theme: string): string {
         </div>
       </div>
       <button class="game-header__exit">
-        <img src="/memory/icons/move_item.svg" alt="">
+        <img src="/Memory/icons/move_item.svg" alt="">
         <span>Exit game</span>
       </button>
     </header>
@@ -257,7 +257,7 @@ export function renderWinner(blue: number, orange: number, theme: string = "code
 
   return `
     <section class="winner winner--${winner} ${theme === "projects" ? "theme--projects" : ""}">
-      ${winner !== "draw" ? '<img class="winner__confetti" src="/memory/icons/Confetti.svg" alt="">' : ""}
+      ${winner !== "draw" ? '<img class="winner__confetti" src="/Memory/icons/Confetti.svg" alt="">' : ""}
       <div class="winner__content">
         <p>${winner === "draw" ? "It's a" : "The winner is"}</p>
         <div class="winner__heading">
@@ -266,7 +266,7 @@ export function renderWinner(blue: number, orange: number, theme: string = "code
           </h1>
           <h1>${winner === "draw" ? "DRAW" : `${winner.toUpperCase()} PLAYER`}</h1>
         </div>
-        <img class="winner__icon" src="/memory/${iconPath}/${icon}" alt="">
+        <img class="winner__icon" src="/Memory/${iconPath}/${icon}" alt="">
         <button id="back-to-start">${theme === "projects" ? "Home" : "Back to start"}</button>
       </div>
     </section>
