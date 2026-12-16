@@ -61,14 +61,23 @@ function handleCardClick(event: MouseEvent): void {
  */
 function selectCard(card: HTMLElement): void {
   if (secondCard || card.classList.contains("is-flipped")) return;
+  card.classList.add("is-flipped");
+  revealCardLabel(card);
   if (!firstCard) {
     firstCard = card;
-    card.classList.add("is-flipped");
     return;
   }
   secondCard = card;
-  card.classList.add("is-flipped");
   checkCards();
+}
+
+/**
+ * Updates the accessible label of a revealed card.
+ * @param card - Revealed card element.
+ */
+function revealCardLabel(card: HTMLElement): void {
+  const name = card.dataset.value?.split("/").pop()?.replace(".svg", "");
+  card.setAttribute("aria-label", name || "Revealed card");
 }
 
 /**
@@ -110,6 +119,8 @@ function addPoint(): void {
 function resetCards(): void {
   firstCard?.classList.remove("is-flipped");
   secondCard?.classList.remove("is-flipped");
+  firstCard?.setAttribute("aria-label", "Hidden card");
+  secondCard?.setAttribute("aria-label", "Hidden card");
   resetSelection();
   switchPlayer();
 }
