@@ -60,17 +60,17 @@ export function createCards(fieldRef: HTMLElement, amount: number, theme: string
  */
 export function createCard(value: string): string {
   return `
-        <button class="card" data-value="${value}">
-            <div class="card__inner">
-                <div class="card__face card__face--front">
-                    <img src="icons/Nur pc rot-40 1.svg" alt="">
-                </div>
-                <div class="card__face card__face--back">
-                    <img src="${value}" alt="">
-                </div>
-            </div>
-        </button> 
-    `;
+    <button class="card" data-value="${value}" aria-label="Hidden card">
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <img src="icons/Nur pc rot-40 1.svg" alt="">
+        </div>
+        <div class="card__face card__face--back">
+          <img src="${value}" alt="">
+        </div>
+      </div>
+    </button> 
+  `;
 }
 
 /**

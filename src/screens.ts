@@ -203,7 +203,7 @@ export function renderExitPopup(): string {
  * @param theme - Selected game theme.
  * @returns The game over screen HTML.
  */
-export function renderGameOver(blue: number, orange: number, theme = "code"): string {
+export function renderGameOver(blue: number, orange: number, theme: string = "code"): string {
   return `
     <section class="game-over ${theme === "projects" ? "theme--projects" : ""}">
       <div class="game-over__heading">
@@ -250,7 +250,7 @@ function renderFinalScore(blue: number, orange: number, theme: string): string {
  * @param theme - Selected game theme.
  * @returns The winner or draw screen HTML.
  */
-export function renderWinner(blue: number, orange: number, theme = "code"): string {
+export function renderWinner(blue: number, orange: number, theme: string = "code"): string {
   const winner = getWinner(blue, orange);
   const icon = getWinnerIcon(winner, theme);
   const iconPath = theme === "projects" ? "icons_bright" : "icons";

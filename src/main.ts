@@ -11,6 +11,9 @@ import {
 } from "./screens";
 import { getPlayerIcon } from "./utils";
 const GAME_OVER_DELAY = 1500;
+const SMALL_BOARD_SIZE = 16;
+const SMALL_BOARD_COLUMNS = 4;
+const LARGE_BOARD_COLUMNS = 6;
 let currentTheme = "code";
 
 /**
@@ -82,7 +85,7 @@ function bindSettingsEvents(): void {
  * Reads the selected board size.
  * @returns The selected number of cards.
  */
-function getBoardSize() {
+function getBoardSize(): number {
   let boardRef = document.querySelector(
     'input[name="board"]:checked'
   ) as HTMLInputElement;
@@ -137,7 +140,9 @@ function setupGame(fieldRef: HTMLElement, boardSize: number, player: string, the
  * @param boardSize - Number of cards on the board.
  */
 function setBoardSize(fieldRef: HTMLElement, boardSize: number): void {
-  let columns = boardSize === 16 ? 4 : 6;
+  const columns = boardSize === SMALL_BOARD_SIZE
+    ? SMALL_BOARD_COLUMNS
+    : LARGE_BOARD_COLUMNS;
   fieldRef.style.setProperty("--columns", `${columns}`);
 }
 
@@ -145,7 +150,7 @@ function setBoardSize(fieldRef: HTMLElement, boardSize: number): void {
  * Reads the selected starting player.
  * @returns The selected player identifier.
  */
-function getPlayer() {
+function getPlayer(): string {
   let playerRef = document.querySelector(
     'input[name ="player"]:checked'
   ) as HTMLInputElement;
