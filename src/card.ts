@@ -63,10 +63,10 @@ export function createCard(value: string): string {
     <button class="card" data-value="${value}" aria-label="Hidden card">
       <div class="card__inner">
         <div class="card__face card__face--front">
-          <img src="icons/Nur pc rot-40 1.svg" alt="">
+          <img src="/Memory/icons/Nur pc rot-40 1.svg" alt="">
         </div>
         <div class="card__face card__face--back">
-          <img src="${value}" alt="">
+          <img src="/Memory/${value}" alt="">
         </div>
       </div>
     </button> 

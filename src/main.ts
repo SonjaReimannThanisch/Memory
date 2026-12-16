@@ -212,8 +212,8 @@ function updateThemePreview(): void {
   let preview = document.getElementById("theme-preview") as HTMLImageElement;
   if (!preview) return;
   preview.src = getTheme() === "projects"
-    ? "/memory/icons_bright/Theme Visual.svg"
-    : "/memory/icons/Frame 629.svg";
+    ? "/Memory/icons_bright/Theme Visual.svg"
+    : "/Memory/icons/Frame 629.svg";
 }
 
 init();
