@@ -106,4 +106,3 @@ function shuffleArray(array: string[]): string[] {
   }
   return array;
 }
-
