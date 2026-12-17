@@ -15,7 +15,7 @@ export function renderStartScreen(): string {
                 <button class="start-screen__button" id="play-button">
                     <img src="/Memory/icons/stadia_controllermini.svg" alt="Controller">
                     <span>Play</span>
-                    <img src="/Memory/icons/Arrow 1mini.svg" alt="arrow next">
+                    <img src="/Memory/public/icons/Arrow 1mini.svg" alt="arrow next">
                 </button>
                 <div class="start-screen__image">
                     <img src="/Memory/icons/stadia_controller.svg" alt="Controller">
