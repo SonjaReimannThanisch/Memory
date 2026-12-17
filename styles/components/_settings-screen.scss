@@ -38,12 +38,16 @@
     accent-color: #2b2d2c;
   }
 
-  label:has(input[name="theme"]:checked) {
+  label:has(input[name="theme"]):hover,
+  label:has(input[name="player"]:checked),
+  label:has(input[name="board"]:checked) {
     position: relative;
+    width: fit-content;
+    font-weight: 700;
+    cursor: pointer;
 
     &::after {
       content: "";
-      position: relative;
       width: 41px;
       height: 3px;
       margin-left: 10px;
@@ -54,7 +58,7 @@
     &::before {
       content: "";
       position: absolute;
-      left: 100%;
+      right: -7px;
       width: 14px;
       height: 14px;
       background-color: #f0ea6e;
@@ -143,6 +147,18 @@
       background-color: #f0ea6e;
       font-family: "Red Rose", sans-serif;
       font-weight: 700;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+
+      &:not(:disabled):hover {
+        background-color: #e5df45;
+      }
+
+      &:disabled {
+        background-color: #d9d9d9;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
 
       img {
         width: 20px;
