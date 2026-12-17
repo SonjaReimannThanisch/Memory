@@ -69,15 +69,26 @@ function showSettings(): void {
 }
 
 /**
- * Binds the theme selection and start button events.
+ * Binds the settings screen events.
  */
 function bindSettingsEvents(): void {
-  document.querySelectorAll('input[name="theme"]').forEach(input => {
-    input.addEventListener("change", updateThemePreview);
-  });
+  bindRadioEvents();
   let startButtonRef = document.getElementById("start-game-button");
   startButtonRef?.addEventListener("click", () => {
     showGame(getBoardSize(), getPlayer(), getTheme());
+  });
+}
+
+/**
+ * Binds the radio button selection events.
+ */
+function bindRadioEvents(): void {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener("change", updateStartButton);
+    input.addEventListener("change", updateSelectedOption);
+    if (input.getAttribute("name") === "theme") {
+      input.addEventListener("change", updateThemePreview);
+    }
   });
 }
 
@@ -155,6 +166,31 @@ function getPlayer(): string {
     'input[name ="player"]:checked'
   ) as HTMLInputElement;
   return playerRef.value;
+}
+
+/**
+ * Enables the start button when all settings are selected.
+ */
+function updateStartButton(): void {
+  const theme = document.querySelector('input[name="theme"]:checked');
+  const player = document.querySelector('input[name="player"]:checked');
+  const board = document.querySelector('input[name="board"]:checked');
+  const button = document.getElementById("start-game-button") as HTMLButtonElement;
+
+  button.disabled = !(theme && player && board);
+}
+
+/**
+ * Updates the preview bar with the selected option.
+ */
+function updateSelectedOption(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  const label = input.closest("label");
+  const target = document.getElementById(`selected-${input.name}`);
+
+  if (target && label) {
+    target.textContent = label.textContent?.trim() ?? "";
+  }
 }
 
 /**

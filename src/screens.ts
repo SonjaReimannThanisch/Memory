@@ -61,12 +61,12 @@ function renderSettingsPreview(): string {
         <img id="theme-preview" src="/Memory/icons/Frame 629.svg" alt="Game theme preview">
       </div>
       <div class="settings__preview-bar">
-        <span>Game theme</span>
+        <span id="selected-theme">Game theme</span>
         <span class="settings__divider"></span>
-        <span>Player</span>
+        <span id="selected-player">Player</span>
         <span class="settings__divider"></span>
-        <span>Board size</span>
-        <button id="start-game-button">
+        <span id="selected-board">Board size</span>
+        <button id="start-game-button" disabled>
           <img src="/Memory/icons/smart_display.svg" alt="">
           <span>Start</span>
         </button>
@@ -86,7 +86,7 @@ function renderThemeSettings(): string {
                 <img src="/Memory/icons/palette.svg" alt="palette">
                 Game themes
             </h3>
-            <label><input type="radio" name="theme" value="code" checked> Code vibes theme</label>
+            <label><input type="radio" name="theme" value="code"> Code vibes theme</label>
             <!-- <label><input type="radio" name="theme" value="gaming"> Gaming theme</label> -->
             <label><input type="radio" name="theme" value="projects"> DA Projects theme</label>
             <!-- <label><input type="radio" name="theme" value="food"> Foods theme</label> -->
@@ -105,7 +105,7 @@ function renderPlayerSettings(): string {
                 <img src="/Memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
                 Choose player
             </h3>
-            <label><input type="radio" name="player" value="blue" checked> Blue</label>
+            <label><input type="radio" name="player" value="blue"> Blue</label>
             <label><input type="radio" name="player" value="orange"> Orange</label>
         </div>
     `;
@@ -122,7 +122,7 @@ function renderBoardSettings(): string {
                 <img src="/Memory/icons/style.svg" alt="grid">
                 Board size
             </h3>
-            <label><input type="radio" name="board" value="16" checked> 16 cards</label>
+            <label><input type="radio" name="board" value="16"> 16 cards</label>
             <label><input type="radio" name="board" value="24"> 24 cards</label>
             <label><input type="radio" name="board" value="36"> 36 cards</label>
         </div>
