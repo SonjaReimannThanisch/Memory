@@ -164,7 +164,7 @@
         transition: transform 200ms ease;
       }
 
-      &:hover {
+      &:not(:disabled):hover {
         img:first-child {
           transform: rotate(-15deg);
         }
