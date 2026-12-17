@@ -6,23 +6,23 @@ import { getPlayerIcon } from "./utils";
  */
 export function renderStartScreen(): string {
   return `
-        <section class="start-screen">
-            <div class="start-screen__content">
-                <div class="start-screen__headline">
-                    <p>It's playtime.</p>
-                    <h1>Ready to play?</h1>
-                </div>
-                <button class="start-screen__button" id="play-button">
-                    <img src="/Memory/icons/stadia_controllermini.svg" alt="Controller">
-                    <span>Play</span>
-                    <img src="/Memory/public/icons/Arrow 1mini.svg" alt="arrow next">
-                </button>
-                <div class="start-screen__image">
-                    <img src="/Memory/icons/stadia_controller.svg" alt="Controller">
-                </div>
-            </div>
-        </section>
-    `;
+    <section class="start-screen">
+      <div class="start-screen__content">
+        <div class="start-screen__headline">
+          <p>It's playtime.</p>
+          <h1>Ready to play?</h1>
+        </div>
+        <button class="start-screen__button" id="play-button">
+          <img src="/Memory/icons/stadia_controllermini.svg" alt="Controller">
+          <span>Play</span>
+          <img src="/Memory/icons/Arrow 1mini.svg" alt="arrow next">                
+        </button>
+        <div class="start-screen__image">
+          <img src="/Memory/icons/stadia_controller.svg" alt="Controller">
+        </div>
+    </div>
+    </section>
+  `;
 }
 
 /**
@@ -31,23 +31,23 @@ export function renderStartScreen(): string {
  */
 export function renderSettings(): string {
   return `
-        <section class="settings">
-            <div class="settings__headline">
-                <h2>Settings</h2>
-                <span class="settings__selection-line">
-                    <span></span>
-                </span>
-            </div>
-            <div class="settings__content">
-                <div class="settings__options">
-                    ${renderThemeSettings()}
-                    ${renderPlayerSettings()}
-                    ${renderBoardSettings()}
-                </div>
-                ${renderSettingsPreview()}
-            </div>
-        </section>
-    `;
+    <section class="settings">
+      <div class="settings__headline">
+        <h2>Settings</h2>
+        <span class="settings__selection-line">
+          <span></span>
+        </span>
+      </div>
+      <div class="settings__content">
+        <div class="settings__options">
+          ${renderThemeSettings()}
+          ${renderPlayerSettings()}
+          ${renderBoardSettings()}
+        </div>
+        ${renderSettingsPreview()}
+      </div>
+    </section>
+  `;
 }
 
 /**
@@ -81,17 +81,17 @@ function renderSettingsPreview(): string {
  */
 function renderThemeSettings(): string {
   return `
-        <div class="settings__group">
-            <h3>
-                <img src="/Memory/icons/palette.svg" alt="palette">
-                Game themes
-            </h3>
-            <label><input type="radio" name="theme" value="code"> Code vibes theme</label>
-            <!-- <label><input type="radio" name="theme" value="gaming"> Gaming theme</label> -->
-            <label><input type="radio" name="theme" value="projects"> DA Projects theme</label>
-            <!-- <label><input type="radio" name="theme" value="food"> Foods theme</label> -->
-        </div>
-    `;
+    <div class="settings__group">
+      <h3>
+        <img src="/Memory/icons/palette.svg" alt="palette">
+        Game themes
+      </h3>
+      <label><input type="radio" name="theme" value="code"> Code vibes theme</label>
+      <!-- <label><input type="radio" name="theme" value="gaming"> Gaming theme</label> -->
+      <label><input type="radio" name="theme" value="projects"> DA Projects theme</label>
+      <!-- <label><input type="radio" name="theme" value="food"> Foods theme</label> -->
+    </div>
+  `;
 }
 
 /**
@@ -100,15 +100,15 @@ function renderThemeSettings(): string {
  */
 function renderPlayerSettings(): string {
   return `
-        <div class="settings__group">
-            <h3>
-                <img src="/Memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
-                Choose player
-            </h3>
-            <label><input type="radio" name="player" value="blue"> Blue</label>
-            <label><input type="radio" name="player" value="orange"> Orange</label>
-        </div>
-    `;
+    <div class="settings__group">
+      <h3>
+        <img src="/Memory/icons/chess_pawn-turkies.svg" alt="chess pawn">
+        Choose player
+      </h3>
+      <label><input type="radio" name="player" value="blue"> Blue</label>
+      <label><input type="radio" name="player" value="orange"> Orange</label>
+    </div>
+  `;
 }
 
 /**
@@ -117,16 +117,16 @@ function renderPlayerSettings(): string {
  */
 function renderBoardSettings(): string {
   return `
-        <div class="settings__group">
-            <h3>
-                <img src="/Memory/icons/style.svg" alt="grid">
-                Board size
-            </h3>
-            <label><input type="radio" name="board" value="16"> 16 cards</label>
-            <label><input type="radio" name="board" value="24"> 24 cards</label>
-            <label><input type="radio" name="board" value="36"> 36 cards</label>
-        </div>
-    `;
+    <div class="settings__group">
+      <h3>
+        <img src="/Memory/icons/style.svg" alt="grid">
+        Board size
+      </h3>
+      <label><input type="radio" name="board" value="16"> 16 cards</label>
+      <label><input type="radio" name="board" value="24"> 24 cards</label>
+      <label><input type="radio" name="board" value="36"> 36 cards</label>
+    </div>
+  `;
 }
 
 /**
@@ -186,14 +186,14 @@ function renderGameHeader(theme: string): string {
  */
 export function renderExitPopup(): string {
   return `
-        <div class="exit-overlay">
-            <div class="exit-popup">
-                <h3>Are you sure you want to quit the game?</h3>
-                <button id="back-to-game">Back to game</button>
-                <button id="confirm-exit">Exit game</button>
-            </div>
-        </div>
-    `;
+    <div class="exit-overlay">
+      <div class="exit-popup">
+        <h3>Are you sure you want to quit the game?</h3>
+        <button id="back-to-game">Back to game</button>
+        <button id="confirm-exit">Exit game</button>
+      </div>
+    </div>
+  `;
 }
 
 /**
