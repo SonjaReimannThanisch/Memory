@@ -83,11 +83,12 @@ function bindSettingsEvents(): void {
  * Binds the radio button selection events.
  */
 function bindRadioEvents(): void {
-  document.querySelectorAll('input[type="radio"]').forEach(input => {
+  document.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(input => {
     input.addEventListener("change", updateStartButton);
     input.addEventListener("change", updateSelectedOption);
-    if (input.getAttribute("name") === "theme") {
-      input.addEventListener("change", updateThemePreview);
+    if (input.name === "theme") {
+      input.addEventListener("change", () => updateThemePreview(input.value));
+      bindThemeHover(input);
     }
   });
 }
@@ -242,14 +243,28 @@ function closeExitPopup(): void {
 }
 
 /**
- * Updates the preview image to match the selected theme.
+ * Updates the preview image to match the given theme.
+ * @param theme - Theme to display.
  */
-function updateThemePreview(): void {
-  let preview = document.getElementById("theme-preview") as HTMLImageElement;
+function updateThemePreview(theme: string): void {
+  const preview = document.getElementById("theme-preview") as HTMLImageElement;
   if (!preview) return;
-  preview.src = getTheme() === "projects"
+  preview.src = theme === "projects"
     ? "/Memory/icons_bright/Theme Visual.svg"
     : "/Memory/icons/Frame 629.svg";
+}
+
+/**
+ * Binds the theme preview hover events.
+ * @param input - Theme radio button.
+ */
+function bindThemeHover(input: HTMLInputElement): void {
+  const label = input.closest("label");
+  label?.addEventListener("mouseenter", () => updateThemePreview(input.value));
+  label?.addEventListener("mouseleave", () => {
+    const selected = document.querySelector<HTMLInputElement>('input[name="theme"]:checked');
+    updateThemePreview(selected?.value ?? "code");
+  });
 }
 
 init();
