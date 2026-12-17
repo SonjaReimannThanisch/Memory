@@ -96,6 +96,13 @@
     font-size: 16px;
     gap: 10px;
     margin-top: 54px;
+
+    &:hover {
+      background-color: #1e7594;
+      color: #fff;
+      outline: none;
+      box-shadow: 3px 3px 5px rgba(47, 46, 46, 0.2);
+    }
   }
 
   &.winner--draw {
