@@ -105,6 +105,17 @@ body:has(.game--projects) {
     border-radius: 10px;
     font-weight: 700;
     font-size: 20px;
+
+    &:hover {
+      background-color: #1e7594;
+      color: #fff;
+      outline: none;
+      box-shadow: 3px 3px 5px rgba(47, 46, 46, 0.2);
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
   }
 
   .game-header__exit img {
@@ -164,9 +175,21 @@ body:has(.game--projects) {
     color: #1e7594;
   }
 
+  #back-to-game:hover {
+    background-color: #1e7594;
+    color: #fff;
+    outline: none;
+    box-shadow: none;
+  }
+
   #confirm-exit {
     background-color: #FD8A81;
     color: #fff;
+  }
+
+  #confirm-exit:hover {
+    background-color: #ed5b50;
+    box-shadow: none;
   }
 }
 

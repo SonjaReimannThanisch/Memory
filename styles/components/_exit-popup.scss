@@ -39,6 +39,19 @@
     color: #ffffff;
     margin-right: 12px;
   }
+
+  #back-to-game:hover {
+    background-color: rgba(102, 207, 188, 0.7);
+    outline: 3px solid #3abca4;
+    outline-offset: -3px;
+  }
+
+  #confirm-exit:hover {
+    background-color: rgba(134, 233, 214, 0.26);
+    outline: 3px solid #4dd5bc;
+    outline-offset: -3px;
+    box-shadow: 4px 4px 6px rgba(77, 213, 188, 0.2);
+  }
 }
 
 @keyframes move-in-bottom {
