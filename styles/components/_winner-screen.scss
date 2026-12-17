@@ -7,6 +7,7 @@
   text-align: center;
   font-family: "Red Rose", sans-serif;
   background-color: #2b2d2c;
+  animation: result-slide-in 300ms ease-out both;
 
   &__confetti {
     position: absolute;

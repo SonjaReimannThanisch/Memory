@@ -9,7 +9,7 @@
   gap: 80px;
   text-align: center;
   font-family: "Red Rose", sans-serif;
-
+  animation: result-slide-in 300ms ease-out both;
 
   &__heading {
     display: grid;
@@ -88,5 +88,14 @@
     span {
       color: #ff8a32;
     }
+  }
+}
+
+@keyframes result-slide-in {
+  from {
+    transform: translateY(-100vh);
+  }
+  to {
+    transform: translateY(0);
   }
 }
