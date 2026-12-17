@@ -7,7 +7,7 @@
   text-align: center;
   font-family: "Red Rose", sans-serif;
   background-color: #2b2d2c;
-  animation: result-slide-in 300ms ease-out both;
+  animation: result-slide-in 500ms ease-out both;
 
   &__confetti {
     position: absolute;
@@ -15,7 +15,7 @@
     width: 85%;
     max-height: 360px;
     object-fit: contain;
-    animation: confetti-appear 600ms ease-out both;
+    animation: result-slide-in 500ms ease-out both;
   }
 
   &__content {
