@@ -72,18 +72,19 @@
 
     img {
       display: block;
-      width: 32px;
+      width: 44px;
       height: 32px;
       transition: transform 200ms ease;
     }
 
     &:hover {
       img:first-child {
-        transform: rotate(-15deg);
+        transform: rotate(-15deg) scale(1.15);
       }
 
       img:last-child {
-        transform: translateX(8px);
+        content: url("/Memory/public/icons/arrow-hover.svg.svg");
+        transform: scale(1.1);
       }
     }
 
