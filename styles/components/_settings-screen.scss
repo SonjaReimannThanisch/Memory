@@ -161,8 +161,17 @@
       }
 
       img {
-        width: 20px;
-        height: 16px;
+        transition: transform 200ms ease;
+      }
+
+      &:hover {
+        img:first-child {
+          transform: rotate(-15deg);
+        }
+
+        img:last-child {
+          transform: translateX(8px);
+        }
       }
 
       span {

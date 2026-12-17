@@ -74,6 +74,17 @@
       display: block;
       width: 32px;
       height: 32px;
+      transition: transform 200ms ease;
+    }
+
+    &:hover {
+      img:first-child {
+        transform: rotate(-15deg);
+      }
+
+      img:last-child {
+        transform: translateX(8px);
+      }
     }
 
     span {
@@ -88,5 +99,16 @@
     position: relative;
     top: 546px;
     left: -18px;
+    animation: controller-slide-in 600ms ease-out both;
+  }
+}
+
+@keyframes controller-slide-in {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
   }
 }
