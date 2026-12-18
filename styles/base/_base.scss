@@ -2,3 +2,15 @@ body {
   margin: 0;
   background-color: #303131;
 }
+
+button,
+label,
+input[type="radio"],
+input[type="checkbox"],
+a {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
