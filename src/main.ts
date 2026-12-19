@@ -16,6 +16,12 @@ const SMALL_BOARD_COLUMNS = 4;
 const LARGE_BOARD_COLUMNS = 6;
 let currentTheme = "code";
 
+let settings = {
+  theme: "",
+  player: "",
+  boardSize: 0,
+};
+
 /**
  * Initialises the application by displaying the start screen.
  */
@@ -66,6 +72,32 @@ function showSettings(): void {
   if (!appRef) return;
   appRef.innerHTML = renderSettings();
   bindSettingsEvents();
+  restoreSettings();
+}
+
+/**
+ * Restores the previously selected game settings.
+ */
+function restoreSettings(): void {
+  if (!settings.theme) return;
+  restoreOption("theme", settings.theme);
+  restoreOption("player", settings.player);
+  restoreOption("board", String(settings.boardSize));
+}
+
+/**
+ * Restores a radio button selection and triggers its change event.
+ *
+ * @param name - The name of the settings option.
+ * @param value - The previously selected value.
+ */
+function restoreOption(name: string, value: string): void {
+  const input = document.querySelector<HTMLInputElement>(
+    `input[name="${name}"][value="${value}"]`
+  );
+  if (!input) return;
+  input.checked = true;
+  input.dispatchEvent(new Event("change"));
 }
 
 /**
@@ -112,6 +144,7 @@ function getBoardSize(): number {
  */
 function showGame(boardSize: number, player: string, theme: string): void {
   currentTheme = theme;
+  settings = { theme, player, boardSize};
   let appRef = document.getElementById("app");
   if (!appRef) return;
   appRef.innerHTML = renderGame(theme);
