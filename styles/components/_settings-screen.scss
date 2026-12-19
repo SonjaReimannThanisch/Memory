@@ -40,9 +40,11 @@
     accent-color: #2b2d2c;
   }
 
-  label:has(input[name="theme"]):hover,
-  label:has(input[name="player"]:checked),
-  label:has(input[name="board"]:checked) {
+label:has(input[name="theme"]):hover,
+label:has(input[name="player"]):hover,
+label:has(input[name="player"]:checked),
+label:has(input[name="board"]):hover,
+label:has(input[name="board"]:checked) {
     position: relative;
     width: fit-content;
     font-weight: 700;
